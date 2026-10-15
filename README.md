@@ -2,7 +2,7 @@
 
 A minimal, interactive command reference for [OpenRig](https://github.com/mvschwarz/openrig).
 
-**Website:** https://patys.github.io/openrig-cheatsheet/
+**Website:** https://netguru.github.io/openrig-cheatsheet/
 
 ## What's included
 
