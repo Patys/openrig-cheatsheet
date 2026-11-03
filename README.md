@@ -2,9 +2,30 @@
 
 [Open the cheatsheet](https://patys.github.io/openrig-cheatsheet/) for copyable workflows and a searchable command reference.
 
-Targets **OpenRig 0.7.2**, release commit [`8b180689`](https://github.com/mvschwarz/openrig/tree/8b180689e7004b5506fb9f76802e65572c6f6622). Commands were checked against the release source on October 26, 2026; provider integrations were not run. Use `rig <command> --help` to check your installed version.
+Targets **OpenRig 0.7.7** ([release source](https://github.com/mvschwarz/openrig/tree/v0.7.7)). Updates are based on upstream release notes. Check your installed CLI with `rig <command> --help`.
 
-## Changes since 0.7.1
+## Changes since 0.7.2
+
+- 0.7.3 adds multiple people, Slack shared channels and per-seat Codex sandbox and approval settings. Set a default with `rig gateway default <id>` after adding a second person.
+- 0.7.4 adds exact-conversation resume for Claude and Codex and experimental hosted members over MCP. Hosted members are off by default. Internet access requires your own TLS proxy or tunnel and a scoped grant.
+- 0.7.5 lets `rig send` wait up to 60 seconds plus any requested idle wait. Check delivery before retrying an unconfirmed send. Herdr can follow a single queue item.
+- 0.7.6 adds Herdr slice following, account-home switching, `exited` status for dead panes and a pending result for slow daemon startup.
+- 0.7.7 recognizes idle Claude prompts below the update notice, protects drafts during managed compaction, repairs rebuilds through wrapper scripts and preserves the previous resume target on failed handover.
+
+### Commands to try
+
+- `rig queue create --slice <name-or-id>`
+- `rig terminal open slice:<name-or-id> --follow --provider herdr`
+- `rig terminal open qitem:<id> --follow --provider herdr`
+- `rig provider switch --seat <seat> --to-account <name> --account-home <dir> --dry-run`
+
+### Known limits
+
+Slice and queue-item following target Linux Herdr 0.9.5 / protocol 22. Use the unique slice ID or scope the queue row with --mission when slice names repeat. Claude rebuild can still fail when the running process names a symlink that differs from the recorded binary. Compaction pauses for typed or unreadable input. A held restore resumes when the composer clears. Retry manual rig compact after clearing it. Typing immediately after the check can still collide. Claude seats without a registered occupant generation keep their first conversation token, and later hooks cannot update it.
+
+[Upstream release notes and remaining limits](https://github.com/mvschwarz/openrig/releases/tag/v0.7.7)
+
+## Historical changes in 0.7.2
 
 - Added separate account homes, working per-seat account switching and live Codex ↔ Claude runtime handover.
 - Added per-member Claude allow/deny rules and five workflows for accounts, runtime, rules and MCP handoff.
@@ -18,7 +39,7 @@ Save active work and close the TUI before stopping the team. Preserve your insta
 
 ```sh
 rig down my-project
-npm install -g @openrig/cli@0.7.2
+npm install -g @openrig/cli@0.7.7
 rig --version
 rig daemon stop
 rig daemon start
@@ -27,7 +48,7 @@ rig restore-check --rig my-project --full --json
 rig ps --nodes --rig my-project --full
 ```
 
-The daemon restart is required: **six database updates from 0.7.1** apply on first start. If you normally use `--no-kernel`, keep it on `daemon start`. Older upgrades also cross the six migrations in 0.7.0 and eight in 0.7.1. Core **0.1.19** refreshes managed plugin/skill files, including `delegating-work` and `openrig-user`; deliberate edits must be reapplied from `$OPENRIG_HOME/backups/managed-refresh/`. Restarting the daemon alone does not reload surviving agent hooks. Reopen the TUI and pre-0.7.2 terminal views.
+Restart the daemon after installation. Upgrading from 0.7.2 applies five database updates from 0.7.3–0.7.6. Version 0.7.7 adds none. Core 0.1.23 refreshes managed files on upgrade from 0.7.2. Recover local edits from $OPENRIG_HOME/backups/managed-refresh/. Keep your usual daemon flags, including --no-kernel if used.
 
 ### Account homes and per-seat login
 
@@ -168,8 +189,8 @@ This table covers release-noted new commands/options and changed behavior, inclu
 
 | Command / interface | Change |
 | --- | --- |
-| `npm install -g @openrig/cli@0.7.2` | New pin; daemon stop/start required after install. |
-| `npx skills add …/tree/v0.7.2/skills/rigs …` | Guided-setup source now pinned to 0.7.2. |
+| `npm install -g @openrig/cli@0.7.2` | Historical pin; daemon stop/start required after install. |
+| `npx skills add …/tree/v0.7.2/skills/rigs …` | Historical guided-setup pin. |
 | `rig up --env` | Ignores `CLAUDE_CONFIG_DIR` / `CODEX_HOME`; use spec `env:`. |
 | `rig provider precheck --seat … --to-account …` | Previews the seat restart and login saved in its effective home. Claude adds `--token-file` or `--stored-login`. |
 | `rig provider switch --seat …` | Now executes. Codex uses a saved home profile (Linux); Claude supports `--to-account … --token-file …` or `--stored-login`. `--force-unsafe` cannot override seat checks. |
@@ -225,14 +246,14 @@ Available workflows:
 | Quiet hours | Hold routine asks overnight and tune Slack delivery. |
 | Seat skills | Inspect and apply skills outside the project. |
 | Live edges | Preview and change a running team’s relationships. |
-| Upgrade | Install 0.7.2, restart the daemon and resume the team. |
+| Upgrade | Install 0.7.7, restart the daemon and resume the team. |
 | Seat accounts | Sign in to separate homes and declare member env. |
 | Switch account | Precheck and switch one seat to a different login. |
 | Switch runtime | Handover between Codex and Claude Code. |
 | Claude rules | Save per-seat allow/deny tool rules. |
 | MCP handoff | Pass claimed work on or return it to pending. |
 
-`rig ask` searches retained history. `rig ask --wake` executes a one-shot agent and uses runtime quota; check its account of the past against current source documents. The video is a conceptual guide; command syntax remains checked against 0.7.2.
+`rig ask` searches retained history. `rig ask --wake` executes a one-shot agent and uses runtime quota; check its account of the past against current source documents. The video is a conceptual guide; check command syntax with your installed CLI.
 
 There are 28 workflows. The command browser has 231 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
 
@@ -275,10 +296,10 @@ GitHub Pages serves `main` from `/ (root)`. Keep `.nojekyll`; pushes publish aut
 
 ## Upstream references
 
-- [OpenRig 0.7.2 release](https://github.com/mvschwarz/openrig/releases/tag/v0.7.2)
-- [CLI source at the release commit](https://github.com/mvschwarz/openrig/tree/8b180689e7004b5506fb9f76802e65572c6f6622/packages/cli/src/commands)
-- [Human quickstart](https://github.com/mvschwarz/openrig/blob/8b180689e7004b5506fb9f76802e65572c6f6622/docs/reference/quickstart.md)
-- [Getting started](https://github.com/mvschwarz/openrig/blob/8b180689e7004b5506fb9f76802e65572c6f6622/docs/reference/getting-started.md)
-- [Rig specification](https://github.com/mvschwarz/openrig/blob/8b180689e7004b5506fb9f76802e65572c6f6622/docs/reference/rig-spec.md)
+- [OpenRig 0.7.7 release](https://github.com/mvschwarz/openrig/releases/tag/v0.7.7)
+- [CLI source at the release commit](https://github.com/mvschwarz/openrig/tree/v0.7.7/packages/cli/src/commands)
+- [Human quickstart](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/quickstart.md)
+- [Getting started](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/getting-started.md)
+- [Rig specification](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/rig-spec.md)
 
 The [Workshop listing](https://openrig.dev/rigs/workshop) supplies the current pinned team source and runtime choices. It declares broad access and non-interruptive launches; inspect the declared behavior before installing.
