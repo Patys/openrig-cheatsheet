@@ -5,35 +5,208 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenRig Cheatsheet</title>
 <meta name="description" content="A practical OpenRig CLI reference. 251 examples, 14 categories and 31 common workflows. Targets OpenRig 0.8.5.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fafafa">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b2421'/%3E%3Cpath d='M8 10l6 6-6 6m10 0h7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
 <script>
 (function(){
   let saved;
   try{saved=localStorage.getItem("openrig-theme");}catch{}
-  const theme=(saved==="light"||saved==="dark")?saved:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const theme=(saved==="light"||saved==="dark")?saved:"dark";
   document.documentElement.dataset.theme=theme;
-  document.querySelector('meta[name="theme-color"]').setAttribute("content",theme==="dark"?"#121714":"#ffffff");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",theme==="dark"?"#0e0e11":"#fafafa");
 })();
 </script>
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#202824;--muted:#65716b;--subtle:#647269;--line:#e2e7e3;--soft:#f6f8f6;--accent:#27614c;--control-border:#cbd3cd;--sidebar-bg:#fcfdfc;--active-bg:#edf4ef;--selection:#dceade;--code-ink:#273b30;--warning:#946027;--danger:#ae4857;--agent:#71649b;--invalid:#b64755;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121714;--ink:#e7efe9;--muted:#a6b5ac;--subtle:#9aaa9f;--line:#303d34;--soft:#1b241f;--accent:#9acfac;--control-border:#526658;--sidebar-bg:#151c17;--active-bg:#25392c;--selection:#34523d;--code-ink:#d5e5d9;--warning:#e6b975;--danger:#ef97a6;--agent:#c2b2eb;--invalid:#ef97a6;}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button,a,input,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}::selection{background:var(--selection)}.wrap{max-width:1220px;margin:auto;padding:0 36px}.topbar{border-bottom:1px solid var(--line)}.topnav{height:68px;display:flex;align-items:center;gap:13px}.wordmark{font-weight:650;letter-spacing:-.5px}.version{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 6px}.navlinks{margin-left:auto;display:flex;gap:22px;align-items:center;color:var(--muted);font-size:14px}.theme-toggle{min-height:35px;padding:6px 10px;display:inline-flex;gap:7px;align-items:center;justify-content:center;flex-shrink:0}.theme-label{white-space:nowrap}.theme-toggle svg{width:17px;height:17px}.theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:block}.navlinks a:hover{color:var(--ink)}.button{border:1px solid var(--control-border);border-radius:5px;padding:7px 11px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5}.button:hover{background:var(--soft)}.intro{padding:47px 0 31px}.intro h1{font-size:42px;line-height:1.2;letter-spacing:-1.8px;font-weight:620;margin:0 0 12px}.intro p{margin:0;color:var(--muted);font-size:16px}.intro .meta{font:12px var(--mono);margin-top:16px;color:var(--subtle)}.settings{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 28px}.settings summary{cursor:pointer;padding:13px 0;color:var(--muted);font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}.settings summary::-webkit-details-marker{display:none}.settings summary:after{content:"+";font-size:18px;color:var(--ink)}.settings[open] summary:after{content:"−"}.settings summary span{font:12px var(--mono);color:var(--subtle);margin-left:auto;margin-right:15px}.settings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:7px 0 20px}.settings label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field{width:100%;border:1px solid var(--control-border);background:var(--bg);border-radius:4px;padding:9px 10px;color:var(--ink);font-size:13px;min-width:0}.field.mono{font-family:var(--mono)}.command-reference{padding:0 0 38px}.command-reference h2{font-size:23px;letter-spacing:-.6px;margin:0 0 8px;font-weight:620}.command-reference>.wrap>p{margin:0 0 22px;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:200px minmax(0,1fr);height:clamp(520px,72vh,800px);gap:0;align-items:stretch;border:1px solid var(--line);border-radius:7px;overflow:hidden}.command-pane{display:flex;flex-direction:column;min-width:0;min-height:0}#command-list{flex:1;min-height:0;overflow-y:auto;padding:20px;scrollbar-gutter:stable}#command-list:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}.sidebar{min-height:0;overflow-y:auto;padding:18px 12px;border-right:1px solid var(--line);background:var(--sidebar-bg)}.sidebar-label{font-size:12px;color:var(--subtle);margin:0 0 9px}.category-nav{display:flex;flex-direction:column;gap:2px}.category{display:flex;gap:8px;align-items:center;line-height:1.45;padding:8px 10px;border:0;border-radius:4px;background:none;text-align:left;width:100%;font-size:13px;color:var(--muted)}.category:hover{background:var(--soft);color:var(--ink)}.category.active{background:var(--active-bg);color:var(--accent);font-weight:600}.category .count{font:11px var(--mono);margin-left:auto;color:var(--subtle)}.sidebar-note{border-top:1px solid var(--line);padding:15px 10px 0;margin-top:18px;font-size:12px;color:var(--muted);line-height:1.7}.sidebar-note p{margin:0 0 9px}.sidebar-note code{font-family:var(--mono);font-size:11px}.toolbar{flex-shrink:0;margin:0;padding:18px 20px;border-bottom:1px solid var(--line)}.search{display:flex;align-items:center;gap:10px;border:1px solid var(--control-border);border-radius:5px;padding:10px 12px}.search:focus-within{border-color:var(--accent)}.search svg{width:17px;height:17px;flex-shrink:0;color:var(--subtle)}.search input{outline:none;border:0;min-width:0;width:100%;font-size:15px;color:var(--ink);background:transparent}.search kbd{font:11px var(--mono);border:1px solid var(--line);border-radius:3px;color:var(--subtle);padding:0 5px}.clear{border:0;background:none;color:var(--muted);padding:0 3px;font-size:19px;line-height:1}.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}.filter{border:0;background:none;color:var(--subtle);font-size:12px;padding:3px 0;border-bottom:1px solid transparent}.filter.active{color:var(--accent);border-color:var(--accent)}.results{margin-left:auto;font:11px var(--mono);color:var(--subtle)}.group{margin-bottom:34px}.group-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}.group h2{margin:0;font-size:19px;letter-spacing:-.3px;font-weight:620}.group-head .total{font:11px var(--mono);color:var(--subtle)}.entry{border-top:1px solid var(--line);padding:14px 0}.entry:last-child{border-bottom:1px solid var(--line)}.entry-head{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.entry h3{font-size:14px;margin:0;font-weight:600;line-height:1.4}.kind{font-size:10px;letter-spacing:.35px;text-transform:uppercase;color:var(--subtle)}.kind.stop{color:var(--warning)}.kind.delete{color:var(--danger)}.kind.agent{color:var(--agent)}.command{display:flex;gap:12px;align-items:start;background:var(--soft);border-radius:4px;padding:10px 12px}.command pre{margin:0;flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 var(--mono);color:var(--code-ink)}.copy{flex-shrink:0;background:none;border:0;color:var(--subtle);padding:2px 0 2px 8px;font-size:12px;line-height:1.5;min-width:43px}.copy:hover,.copy.copied{color:var(--accent)}.entry-description{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.6}.entry-note{margin-top:6px;font-size:12px;color:var(--subtle)}.entry-note summary{cursor:pointer;display:inline-flex;gap:8px;align-items:center;list-style:none}.entry-note summary::-webkit-details-marker{display:none}.entry-note summary:before{content:"+";font:13px var(--mono);color:var(--subtle)}.entry-note[open] summary:before{content:"−"}.entry-note p{margin:6px 0 4px;border-left:2px solid var(--line);padding-left:10px;max-width:650px}.entry-note a{color:var(--accent);font-size:11px;text-decoration:underline;text-underline-offset:3px}.empty{padding:50px 15px;border:1px dashed var(--line);border-radius:5px;text-align:center;color:var(--muted);font-size:14px}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}.empty button{margin-top:18px}.workflows{border-top:0;margin-top:0;padding:30px 0 39px}.workflows h2,.sources h2{font-size:23px;letter-spacing:-.6px;margin:0 0 8px;font-weight:620}.workflows>.wrap>p{margin:0;color:var(--muted);font-size:14px}.tabs{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:1px solid var(--line)}.tab{border:0;border-bottom:2px solid transparent;padding:0 0 10px;background:none;color:var(--subtle);font-size:13px}.tab.active{color:var(--ink);border-color:var(--ink)}.workflow-panel{display:grid;grid-template-columns:1fr 1.7fr;gap:36px}.workflow-info h3{font-size:17px;line-height:1.4;margin:0 0 10px;font-weight:600}.workflow-info p{font-size:14px;color:var(--muted);margin:0 0 15px}.workflow-info ol{padding-left:19px;color:var(--muted);font-size:13px;margin:0}.workflow-info li{margin-bottom:7px;padding-left:3px}.workflow-code .command{padding:15px}.workflow-note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.7}.sources{border-top:1px solid var(--line);padding:32px 0}.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.sources p{font-size:13px;color:var(--muted);margin:0 0 11px}.sources code{font:12px var(--mono)}.source-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;align-content:start;padding-top:7px}.source-links a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}.footer{border-top:1px solid var(--line);padding:17px 0;font-size:12px;color:var(--subtle)}.footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(10px);background:#23332a;color:white;border-radius:5px;padding:10px 17px;font-size:13px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:.15s;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.invalid{border-color:var(--invalid)}.noscript{font-size:14px;padding:25px;border:1px solid var(--line)}
-@media(max-width:980px){.wrap{padding:0 25px}.layout{grid-template-columns:185px minmax(0,1fr)}.settings-grid{grid-template-columns:1fr 1fr}.workflow-panel{grid-template-columns:1fr 1.4fr;gap:25px}}
-@media(max-width:700px){.wrap{padding:0 18px}.topnav{height:auto;min-height:61px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;gap:10px 13px}.navlinks{width:100%;gap:12px;font-size:12px;justify-content:space-between;flex-wrap:wrap}.navlinks a:last-of-type{display:none}.button{font-size:12px}.intro{padding:32px 0 24px}.intro h1{font-size:33px;letter-spacing:-1.2px}.intro p{font-size:14px}.intro .meta{font-size:11px;margin-top:12px}.settings summary{font-size:13px}.settings summary span{display:none}.settings-grid{gap:12px}.layout{display:block;height:auto}.sidebar{overflow:visible;padding:12px 12px 0;border-right:0;border-bottom:1px solid var(--line)}.command-pane{height:clamp(420px,72vh,700px)}#command-list{padding:16px 14px}.command-reference{padding-bottom:28px}.command-reference h2{font-size:21px}.command-reference>.wrap>p{font-size:13px}.sidebar-label,.sidebar-note{display:none}.category-nav{flex-direction:row;gap:5px;overflow-x:auto;padding:2px 0 10px}.category{width:auto;white-space:nowrap;border:1px solid var(--line);font-size:12px;padding:6px 9px}.category.active{border-color:var(--control-border)}.category .count{display:none}.toolbar{padding:14px}.filters{gap:12px 15px}.results{width:100%;margin:2px 0 0;font-size:11px}.group{margin-bottom:30px}.group h2{font-size:18px}.command pre{font-size:12px}.command{gap:8px;padding:10px}.copy{padding-left:2px;font-size:11px;min-width:36px}.entry-description{font-size:12px}.entry h3{font-size:13px}.workflows{padding:28px 0}.tabs{gap:15px}.tab{font-size:12px}.workflow-panel{grid-template-columns:1fr;gap:20px}.workflow-info p{font-size:13px}.source-grid{grid-template-columns:1fr;gap:18px}.source-links{gap:11px}.footer{font-size:11px}.footer .wrap{gap:7px}.workflows h2,.sources h2{font-size:21px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.basics{padding:0 0 20px}.basics h2{font-size:21px;letter-spacing:-.5px;margin:0 0 8px;font-weight:620}.basics>p{font-size:14px;color:var(--muted);margin:0 0 16px;max-width:820px}.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0}.concept-grid dt{font-size:14px;font-weight:600;margin-bottom:5px}.concept-grid dd{margin:0;font-size:13px;color:var(--muted)}.basics code{font:12px var(--mono);overflow-wrap:anywhere}.guide{border:1px solid var(--line);border-radius:5px;margin:0 0 14px}.guide>summary{cursor:pointer;font-size:14px;padding:12px 15px}.guide-body{padding:0 16px 8px;font-size:13px;color:var(--muted)}.guide-body h3{font-size:14px;color:var(--ink);margin:20px 0 6px}.guide-body p{margin:0 0 12px;max-width:850px}.guide-table{overflow-x:auto}.guide table{border-collapse:collapse;text-align:left;width:100%;min-width:540px}.guide caption{text-align:left;padding:8px 0 12px;font-weight:600}.guide th,.guide td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.guide th{color:var(--ink);font-weight:600}.guide td:nth-child(2){min-width:190px}.basics .video-link{font-size:12px;margin-bottom:0}.video-link a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.group-hint{font-size:13px;color:var(--muted);margin:0 0 14px}.group-head{margin-bottom:5px}
-@media(max-width:700px){.concept-grid{grid-template-columns:1fr;gap:14px;margin:16px 0}.basics>p{font-size:13px}.guide>summary{font-size:13px}.guide-body{padding:0 12px 8px}.guide table{min-width:0}.guide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.guide tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.guide td{display:block;border:0;padding:3px 0}.guide td:first-child{font-weight:600;color:var(--ink)}.guide td:nth-child(2){min-width:0}}
-@media print{:root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--ink:#202824;--muted:#65716b;--subtle:#647269;--line:#e2e7e3;--soft:#f6f8f6;--code-ink:#273b30}.topbar,.intro,.basics,.settings,.sidebar,.toolbar,.workflows,.sources,.footer,.toast,.copy,.entry-note{display:none!important}.layout{display:block;height:auto;overflow:visible;border:0}.command-pane{display:block;height:auto}#command-list{overflow:visible;padding:0}.command-reference{padding:0}.command-reference>.wrap>h2,.command-reference>.wrap>p{display:none}.wrap{max-width:none;padding:0}.group h2{font-size:16px}.entry{break-inside:avoid;padding:8px 0}.entry-description,.group-hint{font-size:11px}.command pre{font-size:10px}.command{background:#f5f5f5}.group-head{break-after:avoid}}
+:root {
+  color-scheme: dark;
+  --bg:#0e0e11; --panel:#151519; --raised:#1c1c22; --hover:#222229;
+  --line:#2c2c33; --ink:#f4f4f6; --muted:#acacb8; --dim:#9696a5;
+  --accent:#b4a6ff; --tint:#27233d; --edge:#6656a4; --danger:#ff989d;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#fafafa; --panel:white; --raised:#f4f4f6; --hover:#eeeef2;
+  --line:#dedee5; --ink:#18181b; --muted:#52525b; --dim:#666672;
+  --accent:#6043c5; --tint:#f0edff; --edge:#9985e8; --danger:#b42340;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:86px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1180px,92%);margin:auto}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;background:none;border:0;min-width:0}
+button,summary,select{cursor:pointer}
+button,summary,a{transition:background .14s,color .14s,border-color .14s}
+button:hover,summary:hover,.navlinks a:hover{color:var(--ink);background:var(--hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:17px;height:17px;flex:none;vertical-align:middle}
+h1,h2,h3,p,pre,dl{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.26;letter-spacing:-.03em}
+h1,h2{font-size:clamp(26px,3vw,34px)}
+p,dd{color:var(--muted)}
+h2+p,.heading p{margin-top:7px}
+pre,code,kbd,.mono{font-family:var(--mono)}
+code{font-size:.91em;background:var(--raised);border-radius:4px;padding:2px 4px;overflow-wrap:anywhere;color:var(--ink)}
+.topbar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.topnav,.navlinks,.wordmark,.button,.heading,.settings summary,.search,.shell,.group-head,.entry-head,.filters,.footer .wrap{display:flex;align-items:center;gap:10px}
+.topnav{height:64px}
+.wordmark{font-size:19px;font-weight:650;letter-spacing:-.65px;color:inherit;text-decoration:none}
+.wordmark svg{width:28px;height:28px;color:var(--accent)}
+.version,kbd,.kind,.total{border:1px solid var(--line);border-radius:5px;font:12px var(--mono);padding:3px 6px;color:var(--muted)}
+.navlinks{flex:1;gap:4px;margin-left:20px}
+.navlinks a,.button,.settings summary,.copy,.filter,.empty button{font-size:14px;font-weight:500;line-height:20px;border-radius:7px;padding:7px 12px;color:var(--muted);text-decoration:none}
+.button,.settings summary,.copy,.empty button{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#download{margin-left:auto}
+.theme-toggle{padding:9px;margin-left:5px}
+.theme-label,[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+.heading,.footer .wrap,.shell{justify-content:space-between}
+.heading{padding:40px 0 23px;flex-wrap:wrap}
+.settings{position:relative}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.settings-grid{position:absolute;right:0;top:calc(100% + 8px);width:min(440px,92vw);box-shadow:0 12px 40px #0003;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.settings-grid>div{min-width:0}
+label{font-size:13px;color:var(--muted)}
+#settings-preview{grid-column:1/-1;color:var(--accent);overflow-wrap:anywhere}
+.field,.search,.workflow-picker{background:var(--bg);border:1px solid var(--line);border-radius:8px;width:100%;padding:9px 11px;font-size:14px}
+.invalid{border-color:var(--danger)}
+.quick,.concept-grid,.source-grid{display:grid;gap:14px}
+.quick{grid-template-columns:repeat(4,1fr);margin-bottom:24px}
+.shortcut,.library,.workflow-panel,.settings-grid,.sidebar,.command-pane,.guide,.concept-grid>div{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.shortcut{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px;text-align:left;padding:20px 17px}
+.shortcut:hover{border-color:var(--dim)}
+.shortcut[aria-pressed=true]{border-color:var(--edge);background:linear-gradient(115deg,var(--tint),var(--panel))}
+.shortcut strong,.shortcut small{display:block}
+.shortcut strong{font-size:16px;letter-spacing:-.3px;font-weight:600}
+.shortcut small{font-size:13px;color:var(--muted)}
+.shortcut>svg,.search svg{color:var(--dim)}
+.glyph{display:grid;place-items:center;background:color-mix(in srgb,currentColor 11%,transparent);width:38px;height:38px;border-radius:10px;color:var(--accent)}
+.glyph svg{width:21px;height:21px}
+.shortcut:nth-child(2) .glyph{color:#65a5fb}
+.shortcut:nth-child(3) .glyph{color:#38bb91}
+.shortcut:nth-child(4) .glyph{color:#df9e4a}
+.layout,.desk{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
+.library,.sidebar{padding:14px}
+.search{gap:8px}
+.search input{flex:1;outline:none;padding:0;width:100%}
+.search:focus-within{border-color:var(--edge)}
+.search input::placeholder{color:var(--dim)}
+.tabs{margin:12px -6px 0;padding:0 6px;max-height:clamp(500px,66vh,780px);overflow:auto}
+*{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+.group-label,.sidebar-label,.eyebrow{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.group-label,.sidebar-label{padding:15px 10px 6px}
+.group-label:first-child,.sidebar-label{padding-top:5px}
+.tab,.category{display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:8px 10px;font-size:14px;border-radius:7px;color:var(--muted);margin:1px 0}
+.tab svg{width:16px;height:16px}
+.active,.active:hover{color:var(--accent);background:var(--tint);font-weight:550}
+.tab.active:after{content:"";margin-left:auto;border-radius:50%;width:6px;height:6px;background:currentColor}
+.workflow-panel{padding:clamp(20px,3vw,34px);min-width:0;overflow-wrap:anywhere}
+.eyebrow{color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.workflow-info h3{font-size:25px;margin-bottom:7px}
+ol{list-style:none;padding:0;counter-reset:step;margin:22px 0}
+li{display:flex;align-items:baseline;gap:12px;margin:12px 0}
+li:before{content:counter(step);counter-increment:step;flex:none;text-align:center;width:22px;font:12px/22px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:50%}
+.command{border-radius:9px;border:1px solid var(--line);background:#101014;color:#e6e6f0;overflow:hidden}
+.shell{padding:9px 15px;background:#1b1b20;border-bottom:1px solid #303038;font:13px var(--mono);color:#c3c3cf}
+.shell svg{margin-right:8px}
+.copy{padding:4px 11px;font-size:13px;flex:none;background:#24242b;color:#ececf2;border-color:#393941;align-self:start}
+.copy:hover,.copy.copied{background:#383842;color:white}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;padding:18px 20px;tab-size:2}
+.comment{color:#aaaabb}.exe{color:#b6a4ff}.flag{color:#8acbfe}
+.workflow-note{font-size:14px;margin-top:18px}
+.workflow-note strong{color:var(--ink)}
+.command-reference,.basics,.sources{margin-top:52px;padding-top:40px;border-top:1px solid var(--line)}
+.layout,.concept-grid,.guide{margin-top:20px}
+.count,.results{margin-left:auto;color:var(--dim);font:12px var(--mono)}
+.sidebar-note{border-top:1px solid var(--line);margin-top:15px;padding:8px;font-size:13px}
+.sidebar-note p{margin-top:9px}
+.command-pane{min-width:0}
+.toolbar{padding:16px;border-bottom:1px solid var(--line)}
+.filters,.entry-head{flex-wrap:wrap;gap:6px}
+.filters{margin-top:10px}
+.filter{padding:5px 9px;font-size:13px}
+#command-list{height:clamp(560px,78vh,900px);overflow:auto;padding:0 22px}
+.group-head{padding-top:22px;font-size:18px}
+.group-head h2{font-size:21px}
+.group-hint,.entry-description,.entry-note,.empty{font-size:14px}
+.group-hint{margin:4px 0 18px}
+.entry{border-top:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}
+.entry-head h3{font-size:17px;margin-right:auto}
+.kind{line-height:16px;font-size:12px;padding:1px 7px}
+.kind.stop,.kind.delete{color:var(--danger)}
+.entry .command{display:flex;align-items:start;margin:12px 0 8px;padding:10px;gap:8px}
+.entry pre{padding:3px 4px;flex:1;min-width:0}
+.entry-note summary,.guide summary{color:var(--accent);padding:6px 0;width:fit-content}
+details:not(.settings)>summary:before{content:"+";display:inline-block;width:19px}
+details[open]:not(.settings)>summary:before{content:"−"}
+.empty{padding:20px}
+.concept-grid{grid-template-columns:repeat(3,1fr)}
+.concept-grid>div,.guide{padding:16px 20px}
+dt{font-weight:600}dd{margin:5px 0 0}
+.guide h3,.video-link,.source-grid p{margin:16px 0 6px}
+.guide-table{overflow:auto}
+table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line)}
+.source-grid{grid-template-columns:2fr 1fr;gap:40px;font-size:14px}
+.source-links{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:12px}
+.footer{margin-top:45px;padding:23px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none}
+.toast.show{opacity:1}
+.workflow-picker{display:none}
+@media(max-width:1050px){
+ .quick{grid-template-columns:1fr 1fr;gap:10px}.shortcut{padding:14px}
+ .desk,.layout{grid-template-columns:228px minmax(0,1fr);gap:14px}
+ .navlinks{margin-left:0}.navlinks a{padding:7px}
+}
+@media(max-width:800px){
+ .desk,.layout,.concept-grid,.source-grid{grid-template-columns:minmax(0,1fr)}
+ .navlinks{order:3;flex:0 0 100%;justify-content:space-between}
+ .topnav{height:auto;flex-wrap:wrap;gap:4px 10px;padding:10px 0 5px}
+ html{scroll-padding-top:108px}
+ #download{margin-left:auto}.heading{padding:22px 0 16px}
+ .library,.sidebar-note,.sidebar-label{display:none}.workflow-picker{display:block;background:var(--panel);font-size:16px}
+ .category-nav{display:flex;overflow:auto;gap:6px}.category{white-space:nowrap;width:auto;flex:none}
+ .sidebar{padding:6px}.settings-grid{left:0;right:auto}
+ .heading{display:block}.settings{margin-top:14px;width:fit-content}
+ .footer .wrap{flex-wrap:wrap}.workflow-info h3{font-size:22px}
+ .entry .command{display:block}.entry .copy{margin:6px 0 0 4px}
+ .source-grid{gap:20px}.search input,.field{font-size:16px}
+}
+@media(max-width:540px){
+ .shortcut{display:block;padding:13px}.shortcut>svg,.shortcut small{display:none}.glyph{width:30px;height:30px;margin-bottom:6px}
+ .shortcut strong{font-size:14px}.quick{margin-bottom:14px}
+ .workflow-panel,.toolbar{padding:15px}pre{padding:14px;font-size:13px}
+ #command-list{padding:0 14px}.heading p{font-size:14px}
+ .button{padding:7px;font-size:12px}.wordmark{font-size:17px;gap:6px}.version{font-size:11px}
+ .settings-grid{grid-template-columns:1fr}.source-links{grid-template-columns:1fr}
+}
+@media print{.topbar,.library,.quick,.toolbar,.sidebar,.settings,.copy,.workflow-picker,.toast{display:none}#command-list{height:auto;overflow:visible}.desk,.layout{display:block}.entry{break-inside:avoid}*{color:black!important;background:white!important}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap topnav"><a class="wordmark" href="#">OpenRig</a><span class="version">v0.8.5</span><nav class="navlinks" aria-label="Page navigation"><a href="#start">Start here</a><a href="#workflows">Workflows</a><a href="#commands">Commands</a><a href="#sources">Sources</a><button class="button" id="download">Download HTML</button><button class="button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="theme-label" id="theme-label">Dark mode</span></button></nav></div></header>
+<header class="topbar"><div class="wrap topnav"><a class="wordmark" href="#"><svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor"><path d="M14 1 27 8 14 15 1 8Z"/><path d="m1 14 4-2 9 5 9-5 4 2-13 7Z" opacity=".8"/><path d="m1 20 4-2 9 5 9-5 4 2-13 7Z" opacity=".55"/></svg>OpenRig</a><span class="version">v0.8.5</span><nav class="navlinks" aria-label="Page navigation"><a href="#workflows">Workflows</a><a href="#commands">Commands</a><a href="#start">Start here</a><a href="#sources">Sources</a></nav><button class="button" id="download">Download HTML</button><button class="button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="theme-label" id="theme-label">Dark mode</span></button></div></header>
 <main>
-<div class="wrap">
-<section class="intro"><h1>OpenRig cheatsheet</h1><p>Understand the team, choose a workflow and copy the commands you need.</p><div class="meta">251 examples · 14 categories · OpenRig 0.8.5 / e27e294</div></section>
-<section class="basics" id="start" aria-labelledby="start-title">
+<section class="wrap" id="workflows">
+  <div class="heading">
+    <div><h1>Common workflows</h1><p>Choose a workflow for step-by-step instructions and copyable commands.</p></div>
+    <details class="settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h6m5 0h7M3 17h11m5 0h2M9 5h5v4H9zM14 15h5v4h-5z"/></svg>Customize examples</summary><div class="settings-grid"><span id="settings-preview">my-project / dev-owner</span><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="my-project" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="gpt-6.1-sol" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
+  </div>
+  <div class="quick" id="quick" role="group" aria-label="Workflow shortcuts"></div>
+  <div class="desk">
+    <aside class="library" aria-label="All workflows">
+      <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find-flow" type="search" aria-label="Find a workflow" placeholder="Find a workflow…"></div>
+      <div class="tabs" id="workflow-tabs"></div>
+    </aside>
+    <select class="workflow-picker" aria-label="Choose a workflow" id="workflow-picker"></select>
+    <section class="workflow-panel" id="workflow-panel" aria-labelledby="flow-title"></section>
+  </div>
+</section>
+<section class="command-reference" id="commands"><div class="wrap"><h2>Command reference</h2><p>Search 251 examples across 14 categories. Press <kbd>/</kbd> to jump to search.</p>
+<section class="layout" aria-label="Command browser">
+<aside class="sidebar"><p class="sidebar-label">Categories</p><nav id="categories" class="category-nav" aria-label="Command categories"></nav><div class="sidebar-note"><p><code>--existing</code> reads saved rig state, not edited YAML.</p><p>Restarting the daemon does not restart surviving agents.</p><p><code>send</code> delivers input. <code>queue</code> records work.</p></div></aside>
+<div class="command-pane"><div class="toolbar"><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search commands…" aria-label="Search commands"><button id="clear" class="clear" aria-label="Clear search" hidden>×</button><kbd aria-label="Press slash to search">/</kbd></div><div class="filters" role="group" aria-label="Operation type"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="read" aria-pressed="false">Read / plan</button><button class="filter" data-filter="change" aria-pressed="false">Change</button><button class="filter" data-filter="stop" aria-pressed="false">Stop</button><button class="filter" data-filter="delete" aria-pressed="false">Delete</button><button class="filter" data-filter="seat" aria-pressed="false">Agent terminal</button><span class="results" id="results" aria-live="polite"></span></div></div><div id="command-list" tabindex="0" role="region" aria-label="Scrollable command examples"></div><noscript><p class="noscript">Enable JavaScript to view and search the command reference.</p></noscript></div>
+</section></div></section>
+<div class="wrap"><section class="basics" id="start" aria-labelledby="start-title">
 <h2 id="start-title">Work through one lead</h2>
 <p>Give the lead a concrete outcome, constraints and a way to check success. It coordinates specialists and review; you follow the task and result.</p>
 <dl class="concept-grid">
@@ -63,14 +236,7 @@
 </div></details>
 <p class="video-link">Based on <a href="https://www.youtube.com/watch?v=CYRJDTcTKhQ" target="_blank" rel="noopener">Mike Schwarz’s OpenRig video</a>. Explore the <a href="https://openrig.dev/rigs/workshop" target="_blank" rel="noopener">Workshop team and its install choices</a>.</p>
 </section>
-<details class="settings"><summary>Customize examples <span id="settings-preview">my-project / dev-owner</span></summary><div class="settings-grid"><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="my-project" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="gpt-6.1-sol" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
 </div>
-<section class="workflows" id="workflows"><div class="wrap"><h2>Common workflows</h2><p>Start with guided setup or choose the task you need. Customize names and paths above.</p><div class="tabs" id="workflow-tabs" role="tablist" aria-label="Common workflows"></div><div class="workflow-panel" id="workflow-panel" role="tabpanel"></div></div></section>
-<section class="command-reference" id="commands"><div class="wrap"><h2>Command reference</h2><p>Search or choose a category. Open Notes & source for conditions and details.</p>
-<section class="layout" aria-label="Command browser">
-<aside class="sidebar"><p class="sidebar-label">Categories</p><nav id="categories" class="category-nav" aria-label="Command categories"></nav><div class="sidebar-note"><p><code>--existing</code> reads saved rig state, not edited YAML.</p><p>Restarting the daemon does not restart surviving agents.</p><p><code>send</code> delivers input. <code>queue</code> records work.</p></div></aside>
-<div class="command-pane"><div class="toolbar"><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search commands…" aria-label="Search commands"><button id="clear" class="clear" aria-label="Clear search" hidden>×</button><kbd aria-label="Press slash to search">/</kbd></div><div class="filters" role="group" aria-label="Operation type"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="read" aria-pressed="false">Read / plan</button><button class="filter" data-filter="change" aria-pressed="false">Change</button><button class="filter" data-filter="stop" aria-pressed="false">Stop</button><button class="filter" data-filter="delete" aria-pressed="false">Delete</button><button class="filter" data-filter="seat" aria-pressed="false">Agent terminal</button><span class="results" id="results" aria-live="polite"></span></div></div><div id="command-list" tabindex="0" role="region" aria-label="Scrollable command examples"></div><noscript><p class="noscript">Enable JavaScript to view and search the command reference.</p></noscript></div>
-</section></div></section>
 <section class="sources" id="sources"><div class="wrap source-grid"><div><h2>Version & sources</h2><p>Targets OpenRig <strong>0.8.5 / e27e294</strong>. Updated from upstream release notes. Use <code>rig &lt;command&gt; --help</code> for your installed version. Provider integrations were not run.</p><p>Replace variables with values from CLI output: <code>$RIG_ID</code> is a rig ID; <code>$SEAT_ID</code> is a logical seat ID such as dev.owner; <code>$QITEM_ID</code> and <code>$SNAPSHOT_ID</code> identify saved records. Set <code>$BUNDLE_SOURCE</code> to a real bundle path or GitHub folder URL and <code>$ACCOUNT_REF</code> from provider status. Choose rig and seat names that match your team; model availability depends on the harness and account.</p></div><div class="source-links"><a href="https://www.youtube.com/watch?v=CYRJDTcTKhQ" target="_blank" rel="noopener">Video: teams &amp; context</a><a href="https://openrig.dev/rigs/workshop" target="_blank" rel="noopener">Workshop listing</a><a href="https://github.com/mvschwarz/openrig/releases/tag/v0.8.5" target="_blank" rel="noopener">0.8.5 release notes</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/as-built/cli-reference.md" target="_blank" rel="noopener">CLI reference</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/quickstart.md" target="_blank" rel="noopener">Human quickstart</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/getting-started.md" target="_blank" rel="noopener">Getting started</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/rig-spec.md" target="_blank" rel="noopener">RigSpec</a><a href="https://github.com/mvschwarz/openrig/tree/v0.8.5/packages/cli/src/commands" target="_blank" rel="noopener">CLI source</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/agent-spec.md" target="_blank" rel="noopener">AgentSpec</a><a href="https://learn.chatgpt.com/docs/auth" target="_blank" rel="noopener">Codex authentication</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/instance-layout.md" target="_blank" rel="noopener">Instance layout</a></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><span>OpenRig Cheatsheet · Unofficial reference</span><span>Source checked December 28, 2026 · Works offline</span></div></footer>
@@ -2683,7 +2849,6 @@
 "use strict";
 
 const themeToggle=document.getElementById("theme-toggle");
-const systemTheme=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 let preferredTheme=null;
 try{const saved=localStorage.getItem("openrig-theme");if(saved==="light"||saved==="dark")preferredTheme=saved;}catch{}
 function applyTheme(theme){
@@ -2693,16 +2858,13 @@ function applyTheme(theme){
   themeToggle.setAttribute("aria-label",label);
   themeToggle.setAttribute("title",label);
   document.getElementById("theme-label").textContent=dark?"Light mode":"Dark mode";
-  document.querySelector('meta[name="theme-color"]').setAttribute("content",dark?"#121714":"#ffffff");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",dark?"#0e0e11":"#fafafa");
 }
-applyTheme(preferredTheme||(systemTheme&&systemTheme.matches?"dark":"light"));
+applyTheme(preferredTheme||"dark");
 themeToggle.addEventListener("click",()=>{
   preferredTheme=document.documentElement.dataset.theme==="dark"?"light":"dark";
   applyTheme(preferredTheme);
   try{localStorage.setItem("openrig-theme",preferredTheme);}catch{}
-});
-if(systemTheme&&systemTheme.addEventListener)systemTheme.addEventListener("change",e=>{
-  if(!preferredTheme)applyTheme(e.matches?"dark":"light");
 });
 const {categories,entries}=JSON.parse(document.getElementById("command-data").textContent);
 const state={category:"all",filter:"all",query:"",workflow:0};
@@ -2718,7 +2880,7 @@ function source(e){if(e.sourceURL)return e.sourceURL;if(e.src==="release")return
 function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function renderCategories(){let html='<button class="category '+(state.category==="all"?"active":"")+'" data-cat="all" aria-pressed="'+(state.category==="all")+'">All commands<span class="count">'+entries.length+'</span></button>';for(const cat of categories){html+='<button class="category '+(state.category===cat.id?"active":"")+'" data-cat="'+cat.id+'" aria-pressed="'+(state.category===cat.id)+'">'+escapeHTML(cat.name)+'<span class="count">'+entries.filter(e=>e.cat===cat.id).length+'</span></button>';}$("#categories").innerHTML=html;}
 function visible(e){if(state.category!=="all"&&e.cat!==state.category)return false;if(state.filter==="seat"){if(e.scope!=="seat")return false;}else if(state.filter!=="all"&&e.type!==state.filter)return false;const text=normalize([e.title,e.desc,e.note,command(e.cmd),categories.find(c=>c.id===e.cat).name].join(" "));return normalize(state.query).trim().split(/\s+/).every(word=>text.includes(word));}
-function render(){let count=0,html="";for(const cat of categories){const items=entries.map((e,i)=>({e,i})).filter(x=>x.e.cat===cat.id&&visible(x.e));if(!items.length)continue;count+=items.length;html+='<section class="group" aria-labelledby="cat-'+cat.id+'"><div class="group-head"><h2 id="cat-'+cat.id+'">'+escapeHTML(cat.name)+'</h2><span class="total">'+items.length+'</span></div><p class="group-hint">'+escapeHTML(cat.hint)+'</p>';for(const {e,i} of items){html+='<article class="entry"><div class="entry-head"><h3>'+escapeHTML(e.title)+'</h3><span class="kind '+e.type+'">'+names[e.type]+'</span>'+(e.scope==="seat"?'<span class="kind agent">Agent terminal</span>':'')+'</div><div class="command"><pre>'+escapeHTML(command(e.cmd))+'</pre>'+copyButton(i)+'</div><p class="entry-description">'+escapeHTML(e.desc)+'</p><details class="entry-note"><summary>'+(e.note?"Notes & source":"Source")+'</summary>'+(e.note?'<p>'+escapeHTML(e.note)+'</p>':'')+'<a href="'+source(e)+'" target="_blank" rel="noopener">Command source</a></details></article>';}html+='</section>';}if(!count)html='<div class="empty"><strong>No matching commands.</strong>Try a different query, category or filter.<br><button class="button" id="reset">Show all commands</button></div>';$("#command-list").innerHTML=html;$("#command-list").scrollTop=0;$("#results").textContent=count+" / "+entries.length;$("#clear").hidden=!state.query;document.querySelectorAll(".filter").forEach(b=>{const active=b.dataset.filter===state.filter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);});}
+function render(){let count=0,html="";for(const cat of categories){const items=entries.map((e,i)=>({e,i})).filter(x=>x.e.cat===cat.id&&visible(x.e));if(!items.length)continue;count+=items.length;html+='<section class="group" aria-labelledby="cat-'+cat.id+'"><div class="group-head"><h2 id="cat-'+cat.id+'">'+escapeHTML(cat.name)+'</h2><span class="total">'+items.length+'</span></div><p class="group-hint">'+escapeHTML(cat.hint)+'</p>';for(const {e,i} of items){html+='<article class="entry"><div class="entry-head"><h3>'+escapeHTML(e.title)+'</h3><span class="kind '+e.type+'">'+names[e.type]+'</span>'+(e.scope==="seat"?'<span class="kind agent">Agent terminal</span>':'')+'</div><div class="command"><pre>'+shellText(command(e.cmd))+'</pre>'+copyButton(i)+'</div><p class="entry-description">'+escapeHTML(e.desc)+'</p><details class="entry-note"><summary>'+(e.note?"Notes & source":"Source")+'</summary>'+(e.note?'<p>'+escapeHTML(e.note)+'</p>':'')+'<a href="'+source(e)+'" target="_blank" rel="noopener">Command source</a></details></article>';}html+='</section>';}if(!count)html='<div class="empty"><strong>No matching commands.</strong>Try a different query, category or filter.<br><button class="button" id="reset">Show all commands</button></div>';$("#command-list").innerHTML=html;$("#command-list").scrollTop=0;$("#results").textContent=count+" / "+entries.length;$("#clear").hidden=!state.query;document.querySelectorAll(".filter").forEach(b=>{const active=b.dataset.filter===state.filter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);});}
 const workflows=[
   {
     "label": "Guided setup",
@@ -3094,16 +3256,115 @@ const workflows=[
     "note": "Use the full pod-seat@rig@location address. A request returns through a local queue item. Keep the same request ID for retries."
   }
 ];
-function renderWorkflow(){const w=workflows[state.workflow];$("#workflow-tabs").innerHTML=workflows.map((w,i)=>'<button class="tab '+(state.workflow===i?"active":"")+'" id="workflow-tab-'+i+'" data-workflow="'+i+'" role="tab" aria-selected="'+(state.workflow===i)+'" aria-controls="workflow-panel" tabindex="'+(state.workflow===i?0:-1)+'">'+escapeHTML(w.label)+'</button>').join("");$("#workflow-panel").setAttribute("aria-labelledby","workflow-tab-"+state.workflow);$("#workflow-panel").innerHTML='<div class="workflow-info"><h3>'+escapeHTML(w.title)+'</h3><p>'+escapeHTML(w.desc)+'</p><ol>'+w.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join("")+'</ol></div><div class="workflow-code"><div class="command"><pre>'+escapeHTML(command(w.code))+'</pre>'+copyButton("workflow")+'</div><p class="workflow-note">'+escapeHTML(w.note)+'</p></div>';}
+const groups = [
+  ["Getting started", [0,1,2,3,4]],
+  ["Daily work", [5,6,9,7,29,30]],
+  ["Recovery", [8,10,11,12,17,20]],
+  ["Team settings", [13,14,18,19,21,22,23,24]],
+  ["Accounts & access", [25,26,27,28]],
+  ["Maintenance", [15,16]]
+];
+const paths = {
+  terminal:"M4 5h16v14H4z M8 9l3 3-3 3m5 0h3",
+  launch:"M5 4l15 8-15 8z",
+  task:"M4 5h16v15H4z M8 12l3 3 5-6",
+  resume:"M3 11a9 9 0 1 1 3 7M3 5v6h6M12 7v5l3 2",
+  arrow:"M6 18 18 6M6 6h12v12",
+  team:"M4 7h6m4 0h6M4 17h10m4 0h2M10 5h4v4h-4zM14 15h4v4h-4z",
+  account:"M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",
+  maintenance:"M12 17V3m-6 6 6-6 6 6M4 15v6h16v-6",
+  studio:"M3 4h18v13H3zM12 17v4m-5 0h10",
+  bundle:"M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10",
+  folder:"M3 5h7l2 3h9v12H3z",
+  chat:"M3 4h18v13H9l-6 4zM8 9h8m-8 4h5"
+};
+function icon(name){
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+}
+const shortcuts = [[0,"Set up OpenRig"],[1,"Launch from YAML"],[5,"Queue work for a seat"],[9,"Return to your team"]];
+function workflowIcon(i,g){
+  return ["terminal","launch","studio","bundle","folder","task","chat"][i] ||
+    ["terminal","task","resume","team","account","maintenance"][g];
+}
+function shellText(code){
+  return code.split("\n").map(line=>{
+    const safe=escapeHTML(line);
+    if(line.trimStart().startsWith("#"))return '<span class="comment">'+safe+'</span>';
+    return safe.replace(/^(\s*)(rig|npm|npx|jq)\b/g,'$1<span class="exe">$2</span>')
+      .replace(/(\s)(--[a-z][a-z-]*)/g,'$1<span class="flag">$2</span>');
+  }).join("\n");
+}
+function workflowList(){
+  const q=normalize($("#find-flow").value||"").trim();
+  let html="";
+  groups.forEach(([label,ids],g)=>{
+    const matches=ids.filter(i=>normalize([label,workflows[i].label,workflows[i].title,workflows[i].desc].join(" ")).includes(q));
+    if(!matches.length)return;
+    html+='<div class="group-label">'+label+'</div>';
+    for(const i of matches){
+      const on=i===state.workflow;
+      html+='<button class="tab '+(on?'active':'')+'" id="workflow-tab-'+i+'" data-workflow="'+i+'" aria-pressed="'+on+'" aria-controls="workflow-panel">'+workflowIconHTML(i,g)+escapeHTML(workflows[i].label)+'</button>';
+    }
+  });
+  $("#workflow-tabs").innerHTML=html||'<p class="empty">No workflows found. Try a shorter search.</p>';
+}
+function workflowIconHTML(i,g){return icon(workflowIcon(i,g));}
+function renderWorkflow(){
+  const i=state.workflow,w=workflows[i],g=groups.findIndex(([,ids])=>ids.includes(i));
+  $("#quick").innerHTML=shortcuts.map(([n,desc])=>
+    '<button class="shortcut" aria-pressed="'+(i===n)+'" data-quick="'+n+'"><span class="glyph">'+icon(workflowIcon(n,n===9?2:0))+'</span><span><strong>'+escapeHTML(workflows[n].label)+'</strong><small>'+desc+'</small></span>'+icon('arrow')+'</button>').join("");
+  $("#workflow-picker").value=String(i);
+  workflowList();
+  $("#workflow-panel").innerHTML=
+    '<div class="workflow-info"><div class="eyebrow">'+workflowIconHTML(i,g)+groups[g][0]+'</div>'+
+    '<h3 id="flow-title">'+escapeHTML(w.title)+'</h3><p>'+escapeHTML(w.desc)+'</p><ol>'+
+    w.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join("")+'</ol></div>'+
+    '<div class="command"><div class="shell"><span>'+icon("terminal")+'Shell</span>'+copyButton("workflow")+'</div>'+
+    '<pre>'+shellText(command(w.code))+'</pre></div>'+
+    '<p class="workflow-note"><strong>Notes</strong> &nbsp;'+escapeHTML(w.note)+'</p>';
+}
+$("#workflow-picker").innerHTML=groups.map(([label,ids])=>'<optgroup label="'+label+'">'+
+  ids.map(i=>'<option value="'+i+'">'+escapeHTML(workflows[i].label)+'</option>').join("")+'</optgroup>').join("");
+$("#workflow-picker").addEventListener("change",e=>{
+  state.workflow=Number(e.target.value);
+  $("#find-flow").value="";
+  renderWorkflow();
+});
+$("#find-flow").addEventListener("input",workflowList);
+$("#find-flow").addEventListener("keydown",e=>{
+  if(e.key==="Enter")$("#workflow-tabs .tab")?.click();
+});
+$("#quick").addEventListener("click",e=>{
+  const button=e.target.closest("[data-quick]");
+  if(!button)return;
+  state.workflow=Number(button.dataset.quick);
+  $("#find-flow").value="";
+  renderWorkflow();
+  $("#quick [aria-pressed=true]").focus({preventScroll:true});
+  $("#workflow-tabs").scrollTop=0;
+  if(window.innerWidth<=800)$("#workflow-panel").scrollIntoView({block:"start"});
+});
 let timer;function toast(message){$("#toast").textContent=message;$("#toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("#toast").classList.remove("show"),2400);}
 async function copy(text,button){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true;}}catch{}if(!ok){const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;left:-10000px;top:0";document.body.appendChild(ta);ta.focus();ta.select();try{ok=document.execCommand("copy");}catch{}ta.remove();}if(ok){if(button){button.classList.add("copied");button.textContent="Copied";setTimeout(()=>{if(button.isConnected){button.classList.remove("copied");button.textContent="Copy";}},1800);}toast("Command copied.");}else toast("Copy is blocked. Select the command and copy it manually.");}
-function download(){const blob=new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="openrig-cheatsheet.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("HTML downloaded.");}
-document.addEventListener("click",e=>{const cat=e.target.closest("[data-cat]");if(cat){state.category=cat.dataset.cat;renderCategories();render();return;}const filter=e.target.closest("[data-filter]");if(filter){state.filter=filter.dataset.filter;render();return;}const b=e.target.closest("[data-copy]");if(b){copy(command(b.dataset.copy==="workflow"?workflows[state.workflow].code:entries[Number(b.dataset.copy)].cmd),b);return;}const w=e.target.closest("[data-workflow]");if(w){state.workflow=Number(w.dataset.workflow);renderWorkflow();$("#workflow-tab-"+state.workflow).focus();return;}if(e.target.closest("#reset"))reset();});
+function download(){
+const page=document.documentElement.cloneNode(true);
+for(const id of ["quick","workflow-tabs","workflow-panel","workflow-picker","command-list","categories"])page.querySelector("#"+id).replaceChildren();
+page.querySelector(".settings").open=false;
+const blob=new Blob(["<!DOCTYPE html>\n"+page.outerHTML],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="openrig-cheatsheet.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("HTML downloaded.");}
+document.addEventListener("click",e=>{const cat=e.target.closest("[data-cat]");if(cat){state.category=cat.dataset.cat;renderCategories();render();return;}const filter=e.target.closest("[data-filter]");if(filter){state.filter=filter.dataset.filter;render();return;}const b=e.target.closest("[data-copy]");if(b){copy(command(b.dataset.copy==="workflow"?workflows[state.workflow].code:entries[Number(b.dataset.copy)].cmd),b);return;}const w=e.target.closest("[data-workflow]");if(w){state.workflow=Number(w.dataset.workflow);renderWorkflow();$("#workflow-tab-"+state.workflow).focus({preventScroll:true});if($("#workflow-panel").getBoundingClientRect().top<65)$("#workflow-panel").scrollIntoView();return;}if(e.target.closest("#reset"))reset();});
 function reset(){state.category="all";state.filter="all";state.query="";$("#search").value="";renderCategories();render();}
 $("#search").addEventListener("input",e=>{state.query=e.target.value;render();});
 $("#clear").addEventListener("click",()=>{state.query="";$("#search").value="";render();$("#search").focus();});
 Object.entries(fields).forEach(([name,input])=>input.addEventListener(name==="seat"?"change":"input",()=>{const value=input.value.trim();const valid=name==="rig"?/^[a-zA-Z0-9_-]+$/.test(value):name==="model"?/^[a-zA-Z0-9_.:-]+$/.test(value):name==="spec"?!!value&&!/[\r\n]/.test(value):true;input.classList.toggle("invalid",!valid);input.setAttribute("aria-invalid",!valid);if(valid){values[name]=value;$("#settings-preview").textContent=values.rig+" / "+values.seat;render();renderWorkflow();}}));
-document.addEventListener("keydown",e=>{const editing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName);if(e.key==="/"&&!editing){e.preventDefault();$("#search").focus();$("#commands").scrollIntoView({behavior:"smooth",block:"start"});}if(e.key==="Escape"&&document.activeElement===$("#search"))$("#clear").click();if(e.target.closest("#workflow-tabs")&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();state.workflow=e.key==="Home"?0:e.key==="End"?workflows.length-1:(state.workflow+(e.key==="ArrowRight"?1:-1)+workflows.length)%workflows.length;renderWorkflow();$("#workflow-tab-"+state.workflow).focus();}});
+document.addEventListener("keydown",e=>{const editing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName);if(e.key==="/"&&!editing){e.preventDefault();$("#search").focus();$("#commands").scrollIntoView({behavior:"smooth",block:"start"});}if(e.key==="Escape"&&document.activeElement===$("#search"))$("#clear").click();if(e.target.closest("#workflow-tabs")&&["ArrowUp","ArrowDown","Home","End"].includes(e.key)){
+  e.preventDefault();
+  const tabs=Array.from(document.querySelectorAll("#workflow-tabs .tab"));
+  const next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(tabs.indexOf(e.target)+(e.key==="ArrowDown"?1:-1)+tabs.length)%tabs.length;
+  tabs[next]?.focus();
+}
+if(e.key==="Escape")$(".settings").open=false;
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".settings"))$(".settings").open=false;});
 $("#download").addEventListener("click",download);renderCategories();render();renderWorkflow();
 </script>
 </body>

@@ -233,6 +233,8 @@ This table covers release-noted new commands/options and changed behavior, inclu
 
 ## Everyday workflows
 
+Use the four shortcuts for guided setup, first launch, assigning tasks and resuming work. Search the grouped workflow list or choose a workflow from the menu on mobile.
+
 Set the rig name, target seat, YAML path and model under **Customize examples**, then choose a workflow. The Start here guide explains seats, leads, context and when to use `send`, `queue`, `ask` or `context`. It adapts the practical ideas from [Mike Schwarz’s OpenRig video](https://www.youtube.com/watch?v=CYRJDTcTKhQ).
 
 Available workflows:
