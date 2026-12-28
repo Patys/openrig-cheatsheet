@@ -2,53 +2,64 @@
 
 [Open the cheatsheet](https://patys.github.io/openrig-cheatsheet/) for copyable workflows and a searchable command reference.
 
-Targets **OpenRig 0.7.7** ([release source](https://github.com/mvschwarz/openrig/tree/v0.7.7)). Updates are based on upstream release notes. Check your installed CLI with `rig <command> --help`.
+Targets **OpenRig 0.8.5** ([release source](https://github.com/mvschwarz/openrig/tree/v0.8.5)). Updates are based on upstream release notes. Check your installed CLI with `rig <command> --help`.
 
-## Changes since 0.7.2
+## Changes since 0.7.7
 
-- 0.7.3 adds multiple people, Slack shared channels and per-seat Codex sandbox and approval settings. Set a default with `rig gateway default <id>` after adding a second person.
-- 0.7.4 adds exact-conversation resume for Claude and Codex and experimental hosted members over MCP. Hosted members are off by default. Internet access requires your own TLS proxy or tunnel and a scoped grant.
-- 0.7.5 lets `rig send` wait up to 60 seconds plus any requested idle wait. Check delivery before retrying an unconfirmed send. Herdr can follow a single queue item.
-- 0.7.6 adds Herdr slice following, account-home switching, `exited` status for dead panes and a pending result for slow daemon startup.
-- 0.7.7 recognizes idle Claude prompts below the update notice, protects drafts during managed compaction, repairs rebuilds through wrapper scripts and preserves the previous resume target on failed handover.
+- **Before upgrading.** Keep the same OpenRig home and database. On a network, confirm the hub supports the new addresses first. Linux requires glibc 2.34 or newer. Use the Upgrade workflow for a manually started daemon. For systemd or launchd, follow the service instructions in the 0.8.0 notes.
+- **Sent messages.** After a 14-day grace period from the first 0.8.5 start, completed messages lose their text once 90 days old. Delivery metadata remains. Export each rig on each machine or set retention.send_log_text_days to 0 to keep all text. Downgrading cannot recover deleted text.
+- **Studio.** Since 0.8.0 the daemon starts Studio by default. Check Needs you for prompts and Work → Live for activity. Keep Studio private. Anyone who can reach it can act as you. Rig Architect, Observatory and Herdr are optional apps in 0.8.5.
+- **Teams and projects.** New Claude Code teams default to Auto unless you specify a policy, rules or mode. When you give the kernel new work without a folder, the Operator creates a Git repository under ~/openrig-projects/ named for the mission.
+- **Delivery.** Use pod-seat@rig@location for network peers. A verified send can exit successfully with agent-reported. Check the reply before marking work complete. If you see target_needs_input, inspect the terminal before retrying because the text may already be there.
 
-### Commands to try
+## Upgrade to 0.8.5
 
-- `rig queue create --slice <name-or-id>`
-- `rig terminal open slice:<name-or-id> --follow --provider herdr`
-- `rig terminal open qitem:<id> --follow --provider herdr`
-- `rig provider switch --seat <seat> --to-account <name> --account-home <dir> --dry-run`
+Read the [0.8.0 service instructions](https://github.com/mvschwarz/openrig/releases/tag/v0.8.0), [network migration notes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.2) and [0.8.5 changes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.5). The release bundles openrig-core 0.1.66 and requires Node.js 22 or newer.
 
-### Known limits
-
-Slice and queue-item following target Linux Herdr 0.9.5 / protocol 22. Use the unique slice ID or scope the queue row with --mission when slice names repeat. Claude rebuild can still fail when the running process names a symlink that differs from the recorded binary. Compaction pauses for typed or unreadable input. A held restore resumes when the composer clears. Retry manual rig compact after clearing it. Typing immediately after the check can still collide. Claude seats without a registered occupant generation keep their first conversation token, and later hooks cannot update it.
-
-[Upstream release notes and remaining limits](https://github.com/mvschwarz/openrig/releases/tag/v0.7.7)
-
-## Historical changes in 0.7.2
-
-- Added separate account homes, working per-seat account switching and live Codex ↔ Claude runtime handover.
-- Added per-member Claude allow/deny rules and five workflows for accounts, runtime, rules and MCP handoff.
-- Updated Codex restore/restart, Claude restore stages, fresh-session decisions and input-delivery guidance.
-- Updated the pinned release, install commands, source links and managed core version to 0.1.19.
-- Kept workflows before the command browser, all 14 categories and the existing persistent dark mode.
-
-### Upgrade
-
-Save active work and close the TUI before stopping the team. Preserve your instance environment and kernel choice.
+For systemd or launchd use the linked 0.8.0 service instructions instead. Confirm network hub readiness. Check the database path. If you used --db, replace the DB assignment with that path. Preserve your usual start flags, including --no-kernel if used. Run in a POSIX shell. If the stop is unconfirmed or a copy fails, resolve it before continuing. Check the version and seats.
 
 ```sh
-rig down my-project
-npm install -g @openrig/cli@0.7.7
-rig --version
-rig daemon stop
-rig daemon start
-rig up my-project --existing
-rig restore-check --rig my-project --full --json
-rig ps --nodes --rig my-project --full
+# Manual daemon only. Use its original environment and database.
+(
+  set -eu
+  DB="$(rig config get db.path)"
+  test -f "$DB"
+  STOP="$(rig daemon stop)"
+  printf '%s\n' "$STOP"
+  printf '%s\n' "$STOP" | grep -Fxq 'Daemon stopped'
+  backup="$(mktemp -d "$DB.before-0.8.5.XXXXXX")"
+  printf 'Backup directory: %s\n' "$backup"
+  cp "$DB" "$backup/"
+  if test -f "$DB-wal"; then cp "$DB-wal" "$backup/"; fi
+  npm install -g @openrig/cli@0.8.5
+  rig --version
+  rig daemon start --db "$DB"
+  rig daemon status
+  rig ps --nodes --rig my-project --full
+)
 ```
 
-Restart the daemon after installation. Upgrading from 0.7.2 applies five database updates from 0.7.3–0.7.6. Version 0.7.7 adds none. Core 0.1.23 refreshes managed files on upgrade from 0.7.2. Recover local edits from $OPENRIG_HOME/backups/managed-refresh/. Keep your usual daemon flags, including --no-kernel if used.
+Keep the backup. The first start may take longer while indexes build. Use Export messages within 14 days to preserve older text.
+
+## Export sent messages
+
+Use a private working directory with jq installed. Replace my-project with your rig name. The two counts cover the rig and sends outside agents respectively.
+
+```sh
+(
+  set -eu
+  umask 077
+  dir="$(mktemp -d ./openrig-messages.XXXXXX)"
+  printf 'Private export: %s\n' "$dir"
+  rig queue outbox-list --rig my-project --limit -1 --json > "$dir/my-project.json"
+  rig queue outbox-list unknown --limit -1 --json > "$dir/unknown.json"
+  jq length "$dir/my-project.json" "$dir/unknown.json"
+)
+```
+
+To keep all sent text on this instance, run `rig config set retention.send_log_text_days 0` with 0.8.5. Consider storage and privacy before doing so.
+
+## Team configuration
 
 ### Account homes and per-seat login
 
@@ -138,6 +149,8 @@ Choose exactly one of `--mode` or `--rules`. Rules are audited and apply on the 
 
 ### Restore, resume and fresh conversations
 
+For a stopped seat, preview a fresh conversation with a recap using `rig seat launch dev-owner@my-project --fresh --recap --plan`. To proceed, replace `--plan` with `--reason "Start fresh with context" --operator project-owner`. The new conversation receives a short excerpt and a pointer to the earlier record.
+
 - Codex default `workspace-write` retains commit access and topology writes (`LEARNED.md`) after resume/fork/restore; the daemon saves a recap refused by the sandbox.
 - In-place `seat restart --keep-conversation` now reads the running Codex home and preserves writable roots with spaces. An unproven resume may still mean the pane restarted: read its result and native `/status` before retrying.
 - **Ordinary Codex resume/restore can still misread workspace or queue-state paths with spaces.** The restart fix does not prove ordinary restore works.
@@ -170,6 +183,8 @@ rig_queue_unclaim({"qitemId":"<claimed-row>","reason":"Return to destination que
 ```
 
 Handoff closes the held item and creates a successor linked by `chainOfRecord`; follow the original item with `rig_queue_show`. Do not manually close and recreate the work. On timeout, read the original before retrying. Unclaim returns an in-progress item to pending for its destination. Writes use `OPENRIG_SESSION_NAME` over stdio or the authenticated HTTP grant's seat.
+
+## Historical notes for 0.7.2
 
 ### Breaking and operational caveats
 
@@ -225,6 +240,7 @@ Available workflows:
 | Workflow | Use it to |
 | --- | --- |
 | Guided setup | Install the rigs skill and let your current agent guide setup. |
+| Studio | Check Studio health, prompts and live work. |
 | First launch | Validate and launch a team from YAML. |
 | Install a bundle | Inspect and install Workshop or another published team. |
 | Project context | Orient the agent in existing project systems before implementation. |
@@ -246,7 +262,9 @@ Available workflows:
 | Quiet hours | Hold routine asks overnight and tune Slack delivery. |
 | Seat skills | Inspect and apply skills outside the project. |
 | Live edges | Preview and change a running team’s relationships. |
-| Upgrade | Install 0.7.7, restart the daemon and resume the team. |
+| Upgrade | Back up the database and WAL, install 0.8.5 and verify running seats. |
+| Export messages | Save sent text before expiry. |
+| Network | Check bindings and peer addresses. |
 | Seat accounts | Sign in to separate homes and declare member env. |
 | Switch account | Precheck and switch one seat to a different login. |
 | Switch runtime | Handover between Codex and Claude Code. |
@@ -255,7 +273,7 @@ Available workflows:
 
 `rig ask` searches retained history. `rig ask --wake` executes a one-shot agent and uses runtime quota; check its account of the past against current source documents. The video is a conceptual guide; check command syntax with your installed CLI.
 
-There are 28 workflows. The command browser has 231 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
+There are 31 workflows. The command browser has 251 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
 
 ## Quick commands
 
@@ -296,10 +314,10 @@ GitHub Pages serves `main` from `/ (root)`. Keep `.nojekyll`; pushes publish aut
 
 ## Upstream references
 
-- [OpenRig 0.7.7 release](https://github.com/mvschwarz/openrig/releases/tag/v0.7.7)
-- [CLI source at the release commit](https://github.com/mvschwarz/openrig/tree/v0.7.7/packages/cli/src/commands)
-- [Human quickstart](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/quickstart.md)
-- [Getting started](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/getting-started.md)
-- [Rig specification](https://github.com/mvschwarz/openrig/blob/v0.7.7/docs/reference/rig-spec.md)
+- [OpenRig 0.8.5 release](https://github.com/mvschwarz/openrig/releases/tag/v0.8.5)
+- [CLI source at the release commit](https://github.com/mvschwarz/openrig/tree/v0.8.5/packages/cli/src/commands)
+- [Human quickstart](https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/quickstart.md)
+- [Getting started](https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/getting-started.md)
+- [Rig specification](https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/rig-spec.md)
 
 The [Workshop listing](https://openrig.dev/rigs/workshop) supplies the current pinned team source and runtime choices. It declares broad access and non-interruptive launches; inspect the declared behavior before installing.
