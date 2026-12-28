@@ -14,7 +14,7 @@ Targets **OpenRig 0.8.5** ([release source](https://github.com/mvschwarz/openrig
 
 ## Upgrade to 0.8.5
 
-Read the [0.8.0 service instructions](https://github.com/mvschwarz/openrig/releases/tag/v0.8.0), [network migration notes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.2) and [0.8.5 changes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.5). The release bundles openrig-core 0.1.66 and requires Node.js 22 or newer.
+Read the [0.8.0 service instructions](https://github.com/mvschwarz/openrig/releases/tag/v0.8.0), [network migration notes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.2) and [0.8.5 changes](https://github.com/mvschwarz/openrig/releases/tag/v0.8.5). The release bundles openrig-core 0.1.66 and supports Node.js 22 (22.14 or newer) and Node.js 24.
 
 For systemd or launchd use the linked 0.8.0 service instructions instead. Confirm network hub readiness. Check the database path. If you used --db, replace the DB assignment with that path. Preserve your usual start flags, including --no-kernel if used. Run in a POSIX shell. If the stop is unconfirmed or a copy fails, resolve it before continuing. Check the version and seats.
 
@@ -85,7 +85,7 @@ CODEX_HOME="$CODEX_ACCOUNT_HOME" codex login
 
 Member `env:` wins over rig `env:`. Relative homes are ignored and reported. **`rig up --env` no longer applies these two variables**; other settings still work. Apply YAML through the Reload YAML workflow, then read `rig seat status <seat> --json` and `rig provider status --json` for the effective home and source. Homes hold login and native history; changing a home does not copy the old conversation. Never put tokens in YAML.
 
-For **Codex on Linux**, switch to an account profile already saved in that seat's home:
+For **Codex on Linux or macOS**, switch to an account profile already saved in that seat's home:
 
 ```sh
 rig auth list --runtime codex --codex-home "$CODEX_ACCOUNT_HOME"
@@ -149,7 +149,7 @@ Choose exactly one of `--mode` or `--rules`. Rules are audited and apply on the 
 
 ### Restore, resume and fresh conversations
 
-For a stopped seat, preview a fresh conversation with a recap using `rig seat launch dev-owner@my-project --fresh --recap --plan`. To proceed, replace `--plan` with `--reason "Start fresh with context" --operator project-owner`. The new conversation receives a short excerpt and a pointer to the earlier record.
+For a stopped seat, preview a fresh conversation with a recap using `rig seat launch dev-owner@my-project --fresh --recap --plan`. To proceed, replace `--plan` with `--reason "Start fresh with context" --operator project-owner`. If OpenRig can read the earlier record, the new conversation receives a short excerpt and a pointer to it. Otherwise the session can still start fresh without a recap.
 
 - Codex default `workspace-write` retains commit access and topology writes (`LEARNED.md`) after resume/fork/restore; the daemon saves a recap refused by the sandbox.
 - In-place `seat restart --keep-conversation` now reads the running Codex home and preserves writable roots with spaces. An unproven resume may still mean the pane restarted: read its result and native `/status` before retrying.
@@ -164,7 +164,7 @@ To choose fresh native conversations while retaining durable work:
 rig ps --nodes --rig my-project --full
 # After saving active work; skip down if already stopped:
 rig down my-project
-rig up my-project --existing --fresh dev.owner dev.backend dev.check dev.frontend --yes
+rig up my-project --existing --fresh dev.owner dev.backend dev.check dev.frontend
 rig ps --nodes --rig my-project --full
 ```
 
@@ -233,6 +233,8 @@ This table covers release-noted new commands/options and changed behavior, inclu
 
 ## Everyday workflows
 
+Start with the [official quickstart](https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/quickstart.md). Choose Guided setup or Install CLI, then First launch. Examples default to the starter builder, `dev-build@starter`. Preview, apply, recovery and alternative commands have separate Copy buttons. Review each step before running it.
+
 Use the four shortcuts for guided setup, first launch, assigning tasks and resuming work. Search the grouped workflow list or choose a workflow from the menu on mobile.
 
 Set the rig name, target seat, YAML path and model under **Customize examples**, then choose a workflow. The Start here guide explains seats, leads, context and when to use `send`, `queue`, `ask` or `context`. It adapts the practical ideas from [Mike Schwarz’s OpenRig video](https://www.youtube.com/watch?v=CYRJDTcTKhQ).
@@ -243,7 +245,9 @@ Available workflows:
 | --- | --- |
 | Guided setup | Install the rigs skill and let your current agent guide setup. |
 | Studio | Check Studio health, prompts and live work. |
-| First launch | Validate and launch a team from YAML. |
+| Install CLI | Preview setup and start Studio from a terminal. |
+| First launch | Preview the starter team, launch it and send a first request. |
+| Launch YAML | Validate and launch a team from a custom spec. |
 | Install a bundle | Inspect and install Workshop or another published team. |
 | Project context | Orient the agent in existing project systems before implementation. |
 | Assign a task | Create durable work and follow its owner through review. |
@@ -275,7 +279,7 @@ Available workflows:
 
 `rig ask` searches retained history. `rig ask --wake` executes a one-shot agent and uses runtime quota; check its account of the past against current source documents. The video is a conceptual guide; check command syntax with your installed CLI.
 
-There are 31 workflows. The command browser has 251 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
+There are 33 workflows. The command browser has 251 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
 
 ## Quick commands
 

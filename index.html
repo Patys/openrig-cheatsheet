@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenRig Cheatsheet</title>
-<meta name="description" content="A practical OpenRig CLI reference. 251 examples, 14 categories and 31 common workflows. Targets OpenRig 0.8.5.">
+<meta name="description" content="A practical OpenRig CLI reference. 251 examples, 14 categories and 33 common workflows. Targets OpenRig 0.8.5.">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b2421'/%3E%3Cpath d='M8 10l6 6-6 6m10 0h7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
 <script>
@@ -87,12 +87,12 @@ label{font-size:13px;color:var(--muted)}
 .shortcut:nth-child(3) .glyph{color:#38bb91}
 .shortcut:nth-child(4) .glyph{color:#df9e4a}
 .layout,.desk{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
-.library,.sidebar{padding:14px}
+.library,.sidebar{padding:14px}.library{position:sticky;top:82px}
 .search{gap:8px}
 .search input{flex:1;outline:none;padding:0;width:100%}
 .search:focus-within{border-color:var(--edge)}
 .search input::placeholder{color:var(--dim)}
-.tabs{margin:12px -6px 0;padding:0 6px;max-height:clamp(500px,66vh,780px);overflow:auto}
+.tabs{margin:12px -6px 0;padding:0 6px;max-height:clamp(230px,calc(100vh - 185px),760px);overflow:auto}
 *{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
 .group-label,.sidebar-label,.eyebrow{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .group-label,.sidebar-label{padding:15px 10px 6px}
@@ -108,7 +108,8 @@ ol{list-style:none;padding:0;counter-reset:step;margin:22px 0}
 li{display:flex;align-items:baseline;gap:12px;margin:12px 0}
 li:before{content:counter(step);counter-increment:step;flex:none;text-align:center;width:22px;font:12px/22px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:50%}
 .command{border-radius:9px;border:1px solid var(--line);background:#101014;color:#e6e6f0;overflow:hidden}
-.shell{padding:9px 15px;background:#1b1b20;border-bottom:1px solid #303038;font:13px var(--mono);color:#c3c3cf}
+.flow-reference{font-size:13px;margin:0 0 16px}.workflow-panel .command+.command{margin-top:14px}
+.shell{padding:9px 15px;background:#1b1b20;border-bottom:1px solid #303038;font-size:14px;font-weight:500;color:#e3e3ed}
 .shell svg{margin-right:8px}
 .copy{padding:4px 11px;font-size:13px;flex:none;background:#24242b;color:#ececf2;border-color:#393941;align-self:start}
 .copy:hover,.copy.copied{background:#383842;color:white}
@@ -188,8 +189,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
 <main>
 <section class="wrap" id="workflows">
   <div class="heading">
-    <div><h1>Common workflows</h1><p>Choose a workflow for step-by-step instructions and copyable commands.</p></div>
-    <details class="settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h6m5 0h7M3 17h11m5 0h2M9 5h5v4H9zM14 15h5v4h-5z"/></svg>Customize examples</summary><div class="settings-grid"><span id="settings-preview">my-project / dev-owner</span><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="my-project" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="gpt-6.1-sol" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
+    <div><h1>Common workflows</h1><p>33 workflows and 251 command examples for OpenRig. Copy one step at a time.</p></div>
+    <details class="settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h6m5 0h7M3 17h11m5 0h2M9 5h5v4H9zM14 15h5v4h-5z"/></svg>Customize examples</summary><div class="settings-grid"><span id="settings-preview">starter / dev-build</span><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="starter" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option selected value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="gpt-6.1-sol" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
   </div>
   <div class="quick" id="quick" role="group" aria-label="Workflow shortcuts"></div>
   <div class="desk">
@@ -415,7 +416,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Install the reference release",
       "cmd": "npm install -g @openrig/cli@0.8.5",
       "desc": "Install the exact version used by this cheatsheet.",
-      "note": "For a fresh install use Node.js 22 or newer and, on Linux, glibc 2.34 or newer. For an existing installation use the Upgrade workflow first.",
+      "note": "For a fresh install use Node.js 22.14+ on the 22.x line or Node 24 and, on Linux, glibc 2.34 or newer. For an existing installation use the Upgrade workflow first.",
       "type": "change",
       "scope": "operator",
       "src": "release"
@@ -573,7 +574,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     },
     {
       "cat": "teams",
-      "title": "Launch from YAML",
+      "title": "Try the starter team",
       "cmd": "rig up {{spec}} --cwd .",
       "desc": "Launch the team defined in a spec file.",
       "note": "Launch writes managed guidance, skills and runtime files in the working folder. To apply edited YAML, stop the old rig and inspect the new plan; --existing reads saved state instead.",
@@ -1455,7 +1456,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Start the whole team with fresh sessions",
-      "cmd": "rig up {{rig}} --existing --fresh dev.owner dev.backend dev.check dev.frontend --yes",
+      "cmd": "rig up {{rig}} --existing --fresh dev.build dev.review",
       "desc": "Start new conversations for every named seat in a stopped rig.",
       "note": "Replace these IDs with every logical seat ID in your rig (pod.member). Save work and stop the rig first. Unlisted seats follow normal restoration; durable work and files remain.",
       "type": "change",
@@ -1817,7 +1818,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Precheck an account switch",
       "cmd": "rig provider precheck --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json",
       "desc": "Preview a Codex login switch without stopping anything.",
-      "note": "Linux only for Codex. Set ACCOUNT_NAME from rig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"; the profile must be saved in the home this seat uses. UNSAFE exits 1.",
+      "note": "Linux and macOS for Codex. Set ACCOUNT_NAME from rig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"; the profile must be saved in the home this seat uses. UNSAFE exits 1.",
       "type": "read",
       "scope": "operator",
       "src": "provider"
@@ -1827,7 +1828,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Switch a Codex seat's account",
       "cmd": "rig provider switch --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json",
       "desc": "Activate a saved login in the seat's Codex home and restart the same conversation.",
-      "note": "Linux only. Precheck first. The old login is saved as before-switch-<time>. Other seats sharing the home need the printed keep-conversation restart after token refresh. Verify account after a completed tool turn. An unknown result is not a reason to repeat the switch; inspect its restart plan.",
+      "note": "Linux and macOS. Precheck first. The old login is saved as before-switch-<time>. Other seats sharing the home need the printed keep-conversation restart after token refresh. Verify account after a completed tool turn. An unknown result is not a reason to repeat the switch; inspect its restart plan.",
       "type": "change",
       "scope": "operator",
       "src": "provider"
@@ -2465,7 +2466,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "teams",
       "title": "Preview a live edge change",
-      "cmd": "rig edge add {{rig}} dev.owner dev.backend --kind delegates_to --plan --json",
+      "cmd": "rig edge add {{rig}} \"${FROM_ID:?Set FROM_ID first}\" \"${TO_ID:?Set TO_ID first}\" --kind delegates_to --plan --json",
       "desc": "Validate one relationship between existing logical seat IDs.",
       "note": "Replace both IDs with values in your team. Planning writes nothing.",
       "type": "read",
@@ -2475,7 +2476,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "teams",
       "title": "Add a live edge",
-      "cmd": "rig edge add {{rig}} dev.owner dev.backend --kind delegates_to --json",
+      "cmd": "rig edge add {{rig}} \"${FROM_ID:?Set FROM_ID first}\" \"${TO_ID:?Set TO_ID first}\" --kind delegates_to --json",
       "desc": "Add one relationship without restarting the rig.",
       "note": "An existing identical edge is unchanged. Record the returned edge ID.",
       "type": "change",
@@ -2869,13 +2870,13 @@ themeToggle.addEventListener("click",()=>{
 const {categories,entries}=JSON.parse(document.getElementById("command-data").textContent);
 const state={category:"all",filter:"all",query:"",workflow:0};
 const fields={rig:document.getElementById("rig-name"),seat:document.getElementById("seat-name"),spec:document.getElementById("spec-path"),model:document.getElementById("model-name")};
-let values={rig:"my-project",seat:"dev-owner",spec:"./openrig/rig.yaml",model:"gpt-6.1-sol"};
+let values={rig:"starter",seat:"dev-build",spec:"./openrig/rig.yaml",model:"gpt-6.1-sol"};
 const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const quote=s=>/^[a-zA-Z0-9_./:@-]+$/.test(s)?s:"'"+s.replace(/'/g,"'\\''")+"'";
 function command(t){const map={rig:values.rig,seat:values.seat+"@"+values.rig,owner:values.seat+"@"+values.rig,backend:"dev-backend@"+values.rig,frontend:"dev-frontend@"+values.rig,checker:"dev-check@"+values.rig,spec:quote(values.spec),model:values.model};return t.replace(/\{\{(\w+)\}\}/g,(_,k)=>map[k]??_);}
 const names={read:"Read / plan",change:"Change",stop:"Stop",delete:"Delete"};
-function copyButton(id){return '<button class="copy" data-copy="'+id+'" aria-label="Copy command">Copy</button>';}
+function copyButton(id){return '<button class="copy" data-copy="'+id+'" aria-label="Copy '+(String(id).startsWith("step-")?escapeHTML(workflows[state.workflow].blocks[Number(id.slice(5))].label):"command")+'">Copy</button>';}
 function source(e){if(e.sourceURL)return e.sourceURL;if(e.src==="release")return "https://github.com/mvschwarz/openrig/releases/tag/v0.8.5";return e.src==="external"?"https://learn.chatgpt.com/docs/auth":"https://github.com/mvschwarz/openrig/blob/v0.8.5/packages/cli/src/commands/"+e.src+".ts";}
 function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function renderCategories(){let html='<button class="category '+(state.category==="all"?"active":"")+'" data-cat="all" aria-pressed="'+(state.category==="all")+'">All commands<span class="count">'+entries.length+'</span></button>';for(const cat of categories){html+='<button class="category '+(state.category===cat.id?"active":"")+'" data-cat="'+cat.id+'" aria-pressed="'+(state.category===cat.id)+'">'+escapeHTML(cat.name)+'<span class="count">'+entries.filter(e=>e.cat===cat.id).length+'</span></button>';}$("#categories").innerHTML=html;}
@@ -2884,27 +2885,63 @@ function render(){let count=0,html="";for(const cat of categories){const items=e
 const workflows=[
   {
     "label": "Guided setup",
-    "title": "Let your existing agent set up OpenRig",
-    "desc": "Use the rigs skill for installation, the operator view and choosing a team.",
+    "title": "Set up OpenRig with your coding agent",
+    "desc": "Choose one agent below. For a manual installation, choose Install CLI instead.",
     "steps": [
-      "Install the skill for the runtime you use, from your project folder.",
-      "Invoke $rigs in Codex or /rigs in Claude Code. Give it the repository, outcome and team page.",
-      "Let the agent check the installation and open the operator; confirm which team to launch."
+      "From the project directory, check node --version and npx --version. Use Node 22.14+ on the 22.x line or Node 24.",
+      "Review the pinned source and any security warnings before installing the skill for your agent.",
+      "In chat, invoke $rigs in Codex or /rigs in Claude Code. Give your goal and project folder. Review the proposed changes before launch."
     ],
-    "code": "npx skills add https://github.com/mvschwarz/openrig/tree/v0.8.5/skills/rigs --skill rigs --agent codex\n\n# In your Codex chat, invoke $rigs and give it your project and outcome.\n# For Claude Code, install with --agent claude-code and invoke /rigs.\n\n# To return to an existing installation:\nrig daemon status\nrig ps -A\nrig terminal open saved:kernel --window",
-    "note": "The skill is an instruction entry point, not a launched team. For a new installation it handles prerequisites and the handoff. Reuse a team already working in your repository. Workshop is an external four-seat bundle; the operator can inspect its listing and adapt provider choices."
+    "note": "If Claude Code was already open, run /reload-skills in chat first. Adding the skill prepares your assistant to guide setup. It does not start a team.",
+    "blocks": [
+      {
+        "label": "Codex",
+        "code": "npx skills add https://github.com/mvschwarz/openrig/tree/v0.8.5/skills/rigs --skill rigs --agent codex"
+      },
+      {
+        "label": "Claude Code · alternative",
+        "code": "npx skills add https://github.com/mvschwarz/openrig/tree/v0.8.5/skills/rigs --skill rigs --agent claude-code"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/quickstart.md"
   },
   {
     "label": "First launch",
-    "title": "Launch a team from YAML",
-    "desc": "Run from your repository with a reviewed spec and signed-in harnesses.",
+    "title": "Launch your first starter team",
+    "desc": "Start in the project folder after setup. The built-in starter pairs a Claude Code builder with a Codex reviewer.",
     "steps": [
-      "Check the CLI and daemon; start the daemon if stopped.",
-      "Validate and preview the spec, then launch.",
-      "Inspect seats and open terminals for native prompts."
+      "Check that both providers are signed in and the daemon is running. With one provider, ask the Operator to adapt the team instead.",
+      "Preview the plan. Check the directory, permissions and managed project instructions before launching.",
+      "Wait for both seats to be ready. If startup is partial, answer the prompt in the agent terminal and run the exact seat continue command OpenRig prints."
     ],
-    "code": "rig --version\nrig daemon status\n\n# Only if the daemon is stopped; omit --no-kernel to use the kernel:\nrig daemon start --no-kernel\n\nrig spec validate {{spec}} --json\nrig up {{spec}} --cwd . --plan\nrig up {{spec}} --cwd .\nrig ps --nodes --rig {{rig}} --full\nrig terminal open {{rig}}",
-    "note": "Customize the rig and seat names to match your YAML. Launches write managed files in the project. starter uses Claude Code plus Codex; use your own spec for another mix."
+    "note": "These examples use the stock starter name. For an existing starter, choose Resume work. Use Launch YAML for a custom spec.",
+    "blocks": [
+      {
+        "label": "Check for an existing team",
+        "code": "rig status\nrig ps -A"
+      },
+      {
+        "label": "Preview from the project directory",
+        "code": "rig up starter --plan"
+      },
+      {
+        "label": "Launch once after review",
+        "code": "rig up starter"
+      },
+      {
+        "label": "Check seats and open Studio",
+        "code": "rig ps --nodes --rig starter\nrig ui open"
+      },
+      {
+        "label": "Example first request · edit before sending",
+        "code": "rig send dev-build@starter 'Review the README for outdated setup steps. Ask dev-review to check your findings and report them without editing files.'"
+      },
+      {
+        "label": "Follow the recorded task",
+        "code": "rig queue list --destination dev-build@starter"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/quickstart.md"
   },
   {
     "label": "Studio",
@@ -2915,20 +2952,48 @@ const workflows=[
       "Review Needs you for decisions and permission requests.",
       "Open Work → Live to follow activity or select an agent to inspect its terminal."
     ],
-    "code": "rig daemon status\nrig ui open --json\nrig ui open",
-    "note": "Only expose Studio to people you trust to operate the machine. Use rig ui open --classic for the previous local interface."
+    "note": "Only expose Studio to people you trust to operate the machine. Use rig ui open --classic for the previous local interface.",
+    "blocks": [
+      {
+        "label": "Check Studio health",
+        "code": "rig daemon status\nrig ui open --json"
+      },
+      {
+        "label": "Open in a browser",
+        "code": "rig ui open"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/studio-local-install.md"
   },
   {
     "label": "Install a bundle",
     "title": "Bring in a team with its declared context",
-    "desc": "Use the Workshop listing or another reviewed GitHub team folder.",
+    "desc": "Set BUNDLE_SOURCE to a reviewed archive or pinned GitHub folder. Installing a bundle launches its agents.",
     "steps": [
       "Get the full commit-pinned source URL from the team listing.",
       "Inspect roles, runtime choices, declared permissions and installed files.",
       "Plan, install and check every seat before assigning an outcome to its lead."
     ],
-    "code": "# Set BUNDLE_SOURCE to the commit-pinned GitHub folder URL from the listing.\nrig bundle inspect \"$BUNDLE_SOURCE\" --json\nrig bundle install \"$BUNDLE_SOURCE\" --target ./openrig/installed --cwd . --plan\n\n# After reviewing the declared behavior and plan:\nrig bundle install \"$BUNDLE_SOURCE\" --target ./openrig/installed --cwd .\n# Set Rig name above to the installed rig name, e.g. workshop.\nrig ps --nodes --rig {{rig}} --full\nrig bundle history --json",
-    "note": "Workshop has a lead, builder, QA and reviewer and declares broad access with non-interruptive launches. Choose deliberately from its listing. If using a declared --preset such as all-codex, pass it consistently to inspect, plan and install. The target holds team files; cwd is the repository they work on. Set the target seat to the installed lead; Workshop uses orch-lead@workshop."
+    "note": "Planning runs preflight and records a bootstrap run. Use the same preset throughout. Check for broad permissions and non-interruptive launches. Set Rig name to the installed team before checking seats.",
+    "blocks": [
+      {
+        "label": "Inspect declared access",
+        "code": "rig bundle inspect \"${BUNDLE_SOURCE:?Set BUNDLE_SOURCE first}\" --json"
+      },
+      {
+        "label": "Preview installation",
+        "code": "rig bundle install \"${BUNDLE_SOURCE:?Set BUNDLE_SOURCE first}\" --target ./openrig/installed --cwd . --plan"
+      },
+      {
+        "label": "Install and launch after review",
+        "code": "rig bundle install \"${BUNDLE_SOURCE:?Set BUNDLE_SOURCE first}\" --target ./openrig/installed --cwd ."
+      },
+      {
+        "label": "Verify the installed team",
+        "code": "rig ps --nodes --rig {{rig}} --full\nrig bundle history --json"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/rig-bundle.md"
   },
   {
     "label": "Project context",
@@ -2939,20 +3004,52 @@ const workflows=[
       "Use the capability map and router to locate existing primitives and procedures.",
       "Read the relevant sources and check that links lead to actual files or specialists."
     ],
-    "code": "rig context work-install --runtime codex --cwd . --deliver --json\nrig context get onboarding-width\nrig context get openrig-skills\nrig context list\n\n# Example addressed section in a bundled context pack:\nrig context get 'world-public/start-here.md#what-to-trust'",
-    "note": "If project_required names several candidates, choose an exact returned --project command. context get reads the library; it does not send content to another seat. For local project Markdown sections, follow loading-addressable-markdown. After compaction, use refocusing and re-read the current work sources."
+    "note": "If project_required names several candidates, choose an exact returned --project command. context get reads the library; it does not send content to another seat. For local project Markdown sections, follow loading-addressable-markdown. After compaction, use refocusing and re-read the current work sources.",
+    "blocks": [
+      {
+        "label": "Inspect project context for Codex",
+        "code": "rig context work-install --runtime codex --cwd . --deliver --json"
+      },
+      {
+        "label": "Explore the context library",
+        "code": "rig context get onboarding-width\nrig context get openrig-skills\nrig context list"
+      },
+      {
+        "label": "Optional · if this pack is installed",
+        "code": "rig context get 'world-public/start-here.md#what-to-trust'"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/context.ts"
   },
   {
     "label": "Assign a task",
     "title": "Create a task and follow its owner",
-    "desc": "Give one lead the outcome, boundaries and acceptance criteria; follow the same queue chain.",
+    "desc": "Use this path for tracked work. For a simple request, use the direct send example in First launch. Choose one path per task.",
     "steps": [
-      "Create the task and keep its returned qitem ID.",
-      "Check the owner’s queue and terminal.",
-      "Follow handoffs through review to a verified result."
+      "Confirm the rig and target seat in Customize examples. The defaults point to the starter builder.",
+      "Edit the sample brief and submit it once. Save the returned queue item ID as QITEM_ID.",
+      "Inspect the item and follow any handoff to its successor. Verify the result and review evidence before closing work."
     ],
-    "code": "rig queue create --source project-owner --destination {{owner}} --summary 'Summary view' --body-file - --verify <<'TASK'\nFrom the project owner.\nGoal: add a summary view using existing routes, data sources and UI patterns.\nRead AGENTS.md and subdirectory instructions first.\nPlan the change, implement it, run relevant checks and request independent review.\nAcceptance: follows the existing architecture; tests pass; review findings are resolved.\nTASK\n\nrig queue list -A --destination {{owner}}\nrig capture {{owner}} --lines 100",
-    "note": "Let the lead delegate and collect review. Follow queue show and transitions to the successor task, candidate and verdict. --verify reports claimed even when wake is unconfirmed; a receipt or claim does not prove a reviewed result."
+    "note": "Let the lead delegate and collect review. Follow queue show and transitions to the successor task, candidate and verdict. --verify reports claimed even when wake is unconfirmed; a receipt or claim does not prove a reviewed result.",
+    "blocks": [
+      {
+        "label": "Check the recipient",
+        "code": "rig seat status {{owner}} --json"
+      },
+      {
+        "label": "Submit an edited brief once",
+        "code": "rig queue create --source project-owner --destination {{owner}} --summary 'Summary view' --body-file - --verify <<'TASK'\nFrom the project owner.\nGoal: add a summary view using existing routes, data sources and UI patterns.\nRead AGENTS.md and subdirectory instructions first.\nPlan the change, implement it, run relevant checks and request independent review.\nAcceptance criteria include passing tests, consistent architecture and resolved review findings.\nTASK"
+      },
+      {
+        "label": "Inspect progress",
+        "code": "rig queue list -A --destination {{owner}}\nrig capture {{owner}} --lines 100"
+      },
+      {
+        "label": "Follow the task by ID",
+        "code": "rig queue show \"${QITEM_ID:?Set QITEM_ID first}\" --full\nrig queue transitions \"${QITEM_ID:?Set QITEM_ID first}\" --full"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/queue.ts"
   },
   {
     "label": "Ask an expert",
@@ -2963,8 +3060,26 @@ const workflows=[
       "If the expert is live, send a focused question and read the reply.",
       "If necessary, choose a one-shot wake explicitly and verify the answer against current evidence."
     ],
-    "code": "rig ask {{rig}} 'What did we decide about the API contract?'\nrig ask {{rig}} 'Why this design?' --seat {{seat}}\n\n# For a live expert:\nrig send {{seat}} 'From the project owner. Explain the existing implementation and cite its current files.' --verify\nrig capture {{seat}} --lines 100\n\n# Optional: executes Codex and uses quota. Use its actual retained token.\nrig ask {{rig}} 'Explain the design decision.' \\\n  --wake \"$SESSION_TOKEN\" --runtime codex --wake-timeout 180",
-    "note": "Ordinary ask searches history; --wake starts a one-shot agent and exits after the answer. Retained files and a valid runtime login are required. Use --runtime claude for Claude sessions. A recollection can explain a decision but must be checked against current project sources. --wake accepts Claude and Codex only; Pi, custom and unrecorded seat runtimes are refused."
+    "note": "Ordinary ask searches history; --wake starts a one-shot agent and exits after the answer. Retained files and a valid runtime login are required. Use --runtime claude for Claude sessions. A recollection can explain a decision but must be checked against current project sources. --wake accepts Claude and Codex only; Pi, custom and unrecorded seat runtimes are refused.",
+    "blocks": [
+      {
+        "label": "Search retained history",
+        "code": "rig ask {{rig}} 'What did we decide about the API contract?'\nrig ask {{rig}} 'Why this design?' --seat {{seat}}"
+      },
+      {
+        "label": "Optional · ask a live seat",
+        "code": "rig send {{seat}} 'From the project owner. Explain the existing implementation and cite its current files.' --verify"
+      },
+      {
+        "label": "Read its response",
+        "code": "rig capture {{seat}} --lines 100"
+      },
+      {
+        "label": "Optional · set SESSION_TOKEN first. Waking Codex uses quota.",
+        "code": "rig ask {{rig}} 'Explain the design decision.' \\\n  --wake \"${SESSION_TOKEN:?Set SESSION_TOKEN first}\" --runtime codex --wake-timeout 180"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/ask.ts"
   },
   {
     "label": "Share a team",
@@ -2975,8 +3090,22 @@ const workflows=[
       "Check the folder, build an archive and inspect the result.",
       "Share the archive with its sibling digest and document logins, dependencies and a first task."
     ],
-    "code": "# Use your authored team folder and spec.\nrig bundle check ./openrig --json\nrig bundle create {{spec}} --output ./team.rigbundle --json\nrig bundle inspect ./team.rigbundle --json\n\n# Keep team.rigbundle.sha256 with the archive.",
-    "note": "Review the packaged files and launch behavior before sharing. --context-pack and --project-dir can carry additional declared context or project files. A package digest identifies selected bytes; it does not prove host settings or team performance. Start with one useful reviewed outcome before scaling out."
+    "note": "Review the packaged files and launch behavior before sharing. --context-pack and --project-dir can carry additional declared context or project files. A package digest identifies selected bytes; it does not prove host settings or team performance. Start with one useful reviewed outcome before scaling out.",
+    "blocks": [
+      {
+        "label": "Check the authored folder",
+        "code": "rig bundle check ./openrig --json"
+      },
+      {
+        "label": "Build the archive",
+        "code": "rig bundle create {{spec}} --output ./team.rigbundle --json"
+      },
+      {
+        "label": "Inspect before sharing",
+        "code": "rig bundle inspect ./team.rigbundle --json"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/rig-bundle.md"
   },
   {
     "label": "After a limit",
@@ -2987,57 +3116,146 @@ const workflows=[
       "Wait for quota; use Resume work only if the agent stopped.",
       "Send a continuation at an ordinary input prompt."
     ],
-    "code": "rig ps --nodes --rig {{rig}} --full\nrig capture {{seat}} --lines 100\nrig provider signals --provider codex --json\nrig queue list -A --destination {{seat}}\n\n# After quota resets, only if this agent is waiting at an ordinary input prompt:\nrig send {{seat}} 'From the project owner. Continue the existing task under the same qitem ID. Recover its saved state, report the next step and proceed.'",
-    "note": "unknown / usage_limit can persist during redraws or from an old banner. Optional live quota check: enable provider.usage_windows, then run rig provider status --refresh. seat continue only delivers pending startup context."
+    "note": "unknown / usage_limit can persist during redraws or from an old banner. Optional live quota check: enable provider.usage_windows, then run rig provider status --refresh. seat continue only delivers pending startup context.",
+    "blocks": [
+      {
+        "label": "Diagnose a Codex limit",
+        "code": "rig ps --nodes --rig {{rig}} --full\nrig capture {{seat}} --lines 100\nrig provider signals --provider codex --json\nrig queue list -A --destination {{seat}}"
+      },
+      {
+        "label": "Only after quota returns and the seat is idle",
+        "code": "rig send {{seat}} 'From the project owner. Continue the existing task under the same qitem ID. Recover its saved state, report the next step and proceed.'"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/provider.ts"
   },
   {
     "label": "Resume work",
-    "title": "Resume a saved team",
-    "desc": "Check which seats actually need restoration.",
+    "title": "Reconnect to a team or restore it",
+    "desc": "Check what is running first. Set Rig name to your saved team in Customize examples.",
     "steps": [
-      "Check daemon, seats and the existing queue.",
-      "Start a stopped daemon and restore saved seats.",
-      "Inspect partial results and any awaiting-decision seat."
+      "Check the daemon. If stopped, start it with your usual flags or service manager.",
+      "Inspect the team. If seats are live, open Studio. If all are stopped, restore the saved team once.",
+      "Check each seat and the queue. For a missing seat in a live team, choose Restore decision."
     ],
-    "code": "rig daemon status\nrig ps --nodes --rig {{rig}} --full\nrig queue list -A --destination {{owner}}\n\n# Only if the daemon is stopped:\nrig daemon start --no-kernel\n\n# Only if saved seats need restoration:\nrig up {{rig}} --existing\nrig restore-check --rig {{rig}} --full --json\nrig ps --nodes --rig {{rig}} --full",
-    "note": "--existing reads saved configuration. An earlier resume token without a running snapshot occupant now stops at awaiting-decision; nothing starts fresh automatically. partially_restored exits 1, so inspect each seat. A deliberately stopped seat can make --existing refuse. List snapshots with rig snapshot list, then restore the chosen snapshot with rig restore; the stopped seat remains awaiting your decision."
+    "note": "The saved team uses its recorded configuration and restore policies. Some policies start fresh. After a reboot, rig start --last can restore previously running rigs across the instance. It skips teams stopped on purpose.",
+    "blocks": [
+      {
+        "label": "Check the service",
+        "code": "rig daemon status"
+      },
+      {
+        "label": "Only for a stopped, manually managed daemon",
+        "code": "rig daemon start"
+      },
+      {
+        "label": "Inspect the team",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      },
+      {
+        "label": "Live team · reconnect",
+        "code": "rig ui open"
+      },
+      {
+        "label": "Stopped team · restore instead",
+        "code": "rig up {{rig}} --existing"
+      },
+      {
+        "label": "Verify seats and outstanding work",
+        "code": "rig ps --nodes --rig {{rig}} --full\nrig queue list -A --destination {{owner}}"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/getting-started.md"
   },
   {
     "label": "Fresh sessions",
     "title": "Start new conversations for the team",
     "desc": "Save work before replacing native conversations.",
     "steps": [
-      "Find every logical seat ID (pod.member).",
-      "Save active work, then stop the team if running.",
-      "List all seats after --fresh and inspect the result."
+      "Record the actual logical seat IDs from the team. Save work and wait for confirmation.",
+      "Stop the team only if it is running. This interrupts all seats.",
+      "Replace the example IDs before launching. Confirm the new conversations and inspect the queue."
     ],
-    "code": "rig ps --nodes --rig {{rig}} --full\n\n# After active work is saved; skip if the rig is already stopped:\nrig down {{rig}}\n\n# Example: a dev pod with owner, backend, check and frontend members.\n# Replace these IDs with the logical IDs from your own rig.\nrig up {{rig}} --existing \\\n  --fresh dev.owner dev.backend dev.check dev.frontend \\\n  --yes\n\nrig ps --nodes --rig {{rig}} --full",
-    "note": "Replace the example IDs with your own: dev-owner@my-project corresponds to dev.owner. Unlisted seats follow normal restoration. Tasks, files and configured context remain; native conversations start anew. A runtime switch also starts a new native conversation, with handover. Moving to a different account home does not copy old conversation history."
+    "note": "This example uses the two starter seats. Each selected seat starts a new conversation. Unlisted seats follow their saved policy. Use Resume work to preserve conversations where possible.",
+    "blocks": [
+      {
+        "label": "Find logical seat IDs",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      },
+      {
+        "label": "Stop the team after work is saved",
+        "code": "rig down {{rig}}"
+      },
+      {
+        "label": "Start fresh · edit IDs first",
+        "code": "rig up {{rig}} --existing --fresh dev.build dev.review"
+      },
+      {
+        "label": "Verify seats",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/up.ts"
   },
   {
     "label": "Restore decision",
-    "title": "Resolve unavailable or uncertain continuity",
-    "desc": "Read the restore result before choosing a new conversation.",
+    "title": "Recover one unavailable seat",
+    "desc": "Use this when only part of the team is running. Set SEAT_ID to the missing logical ID, such as dev.build.",
     "steps": [
-      "Inspect seat status, terminal output and restore readiness.",
-      "Check the suggested recovery command and logical seat ID.",
-      "Choose --fresh only when accepting a new conversation.",
-      "Continue the existing task from saved artifacts."
+      "Check the reported reason and the recovery command. Resolve any native prompt before retrying.",
+      "If the saved conversation is available, preview and launch just that seat. Check its status before doing anything else.",
+      "Only if recovery is impossible and you accept a new conversation, start fresh with a recap."
     ],
-    "code": "rig seat status {{seat}} --json\nrig capture {{seat}} --lines 100\nrig restore-check --rig {{rig}} --full --json\n\n# Only after choosing fresh priming for the unavailable native conversation:\n# SEAT_ID is a logical ID from restore output, such as dev.owner.\nrig up {{rig}} --existing --fresh \"$SEAT_ID\"\nrig ps --nodes --rig {{rig}} --full",
-    "note": "awaiting-decision can mean a missing conversation or an earlier token that was not active in the snapshot. Retrying does not prove resume is possible. Fresh priming keeps durable work; seat launch --fresh creates a blank occupant. Codex now retains workspace-write access for commits and topology/LEARNED.md after resume/fork/restore. login_required and model_selection_gate require action in the terminal. Ordinary Codex resume/restore can still misread workspace or queue-state paths containing spaces."
+    "note": "A managed launch needs a usable snapshot. A fresh launch requires saved startup context. The recap can be missing even if the new session starts. Check the task record before continuing.",
+    "blocks": [
+      {
+        "label": "Inspect recovery status",
+        "code": "rig seat status {{seat}} --json\nrig restore-check --rig {{rig}} --full --json"
+      },
+      {
+        "label": "Preview one seat",
+        "code": "rig launch {{rig}} \"${SEAT_ID:?Set SEAT_ID first}\" --plan --json"
+      },
+      {
+        "label": "Try managed recovery",
+        "code": "rig launch {{rig}} \"${SEAT_ID:?Set SEAT_ID first}\" --json"
+      },
+      {
+        "label": "Verify the result",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      },
+      {
+        "label": "Last resort · new conversation",
+        "code": "rig seat launch {{seat}} --fresh --recap --reason 'Previous session unavailable'"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/getting-started.md"
   },
   {
     "label": "Restart Codex",
     "title": "Restart one Codex seat in place",
     "desc": "Keep its conversation and running settings after an account update.",
     "steps": [
-      "inspect the plan, activity and other users of the Codex home.",
+      "Inspect the restart plan, current activity and other users of the Codex home.",
       "Restart only after work is saved and the intended login is already in that home.",
-      "After a completed tool turn, verify the expected account."
+      "After a completed tool turn, set ACCOUNT_LABEL to the Account line from Codex /status and verify."
     ],
-    "code": "rig seat restart {{seat}} --keep-conversation --plan --json\n\n# After reviewing the plan; this does not switch accounts:\nrig seat restart {{seat}} --keep-conversation \\\n  --reason 'Restart after account update' --json\n\n# After a completed tool turn; use the Codex /status Account label:\nrig seat restart {{seat}} --keep-conversation --verify \\\n  --expect-account \"$ACCOUNT_LABEL\" --json",
-    "note": "Restart reads the running Codex home and preserves writable roots with spaces for in-place restart. If resume cannot be proven, the pane may still have restarted: inspect lastRestart and /status before retrying. Ordinary resume/restore with spaces in workspace or queue-state paths remains limited. Restart uses the login already in the home; it does not switch accounts."
+    "note": "Restart reads the running Codex home and preserves writable roots with spaces for in-place restart. If resume cannot be proven, the pane may still have restarted: inspect lastRestart and /status before retrying. Ordinary resume/restore with spaces in workspace or queue-state paths remains limited. Restart uses the login already in the home; it does not switch accounts.",
+    "blocks": [
+      {
+        "label": "Preview restart",
+        "code": "rig seat restart {{seat}} --keep-conversation --plan --json"
+      },
+      {
+        "label": "Restart after saving work",
+        "code": "rig seat restart {{seat}} --keep-conversation \\\n  --reason 'Restart after account update' --json"
+      },
+      {
+        "label": "After a tool turn · check the /status account label",
+        "code": "rig seat restart {{seat}} --keep-conversation --verify \\\n  --expect-account \"${ACCOUNT_LABEL:?Set ACCOUNT_LABEL first}\" --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Reload YAML",
@@ -3048,32 +3266,78 @@ const workflows=[
       "Validate the YAML, stop the team and review the launch plan.",
       "Launch from the edited file and inspect seats."
     ],
-    "code": "rig send --rig {{rig}} 'From the project owner. Record task state, results and the next step before the configuration change.'\n\n# Wait for confirmation that state is saved.\nrig spec validate {{spec}} --json\nrig down {{rig}}\nrig up {{spec}} --cwd . --plan\nrig up {{spec}} --cwd .\nrig ps --nodes --rig {{rig}} --full",
-    "note": "Launch from the file to read YAML edits; --existing uses saved configuration. Reimport can start new conversations. down attempts a recovery snapshot automatically; inspect shutdown warnings."
+    "note": "Launch from the file to read YAML edits; --existing uses saved configuration. Reimport can start new conversations. down attempts a recovery snapshot automatically; inspect shutdown warnings.",
+    "blocks": [
+      {
+        "label": "Request a checkpoint",
+        "code": "rig send --rig {{rig}} 'From the project owner. Record task state, results and the next step before the configuration change.'"
+      },
+      {
+        "label": "Validate before stopping",
+        "code": "rig spec validate {{spec}} --json"
+      },
+      {
+        "label": "Stop only after confirmation",
+        "code": "rig down {{rig}}"
+      },
+      {
+        "label": "Preview YAML changes",
+        "code": "rig up {{spec}} --cwd . --plan"
+      },
+      {
+        "label": "Apply the reviewed spec",
+        "code": "rig up {{spec}} --cwd ."
+      },
+      {
+        "label": "Verify seats",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/up.ts"
   },
   {
     "label": "Change model",
     "title": "Change the model for the next launch",
     "desc": "set-model saves a selection for the next managed launch.",
     "steps": [
-      "Confirm the model is available to the selected runtime.",
-      "Set it and record the same value in your source YAML.",
-      "Save active work, stop and resume the team."
+      "Check the seat and confirm the model is supported. Set Model in Customize examples.",
+      "Save the model and mirror it in your YAML. This leaves the current process running.",
+      "Check the model after the next managed launch. Avoid interrupting other seats for a pending change."
     ],
-    "code": "rig seat set-model {{seat}} --model {{model}} --operator project-owner --reason 'Change model'\n\n# Record the same model in your source YAML.\n# Wait for agents to save work state.\nrig down {{rig}}\nrig up {{rig}} --existing\nrig ps --nodes --rig {{rig}} --full",
-    "note": "A daemon restart leaves surviving agents on their current model. The keep-conversation restart refuses settings drift; use a managed launch to apply a model change."
+    "note": "A daemon restart leaves surviving agents on their current model. The keep-conversation restart refuses settings drift; use a managed launch to apply a model change.",
+    "blocks": [
+      {
+        "label": "Check current settings",
+        "code": "rig seat status {{seat}} --json"
+      },
+      {
+        "label": "Save the next model",
+        "code": "rig seat set-model {{seat}} --model {{model}} --operator project-owner --reason 'Change model'"
+      },
+      {
+        "label": "Verify after launch",
+        "code": "rig ps --nodes --rig {{rig}} --full"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Upgrade",
     "title": "Upgrade to OpenRig 0.8.5",
     "desc": "Back up the database before the first start runs migrations. Leave agents running.",
     "steps": [
-      "For systemd or launchd use the linked 0.8.0 service instructions instead. Confirm network hub readiness.",
+      "For systemd or launchd, use the official service instructions below instead of the script. Check network hub readiness before upgrading.",
       "Check the database path. If you used --db, replace the DB assignment with that path. Preserve your usual start flags, including --no-kernel if used.",
       "Run in a POSIX shell. If the stop is unconfirmed or a copy fails, resolve it before continuing. Check the version and seats."
     ],
-    "code": "# Manual daemon only. Use its original environment and database.\n(\n  set -eu\n  DB=\"$(rig config get db.path)\"\n  test -f \"$DB\"\n  STOP=\"$(rig daemon stop)\"\n  printf '%s\\n' \"$STOP\"\n  printf '%s\\n' \"$STOP\" | grep -Fxq 'Daemon stopped'\n  backup=\"$(mktemp -d \"$DB.before-0.8.5.XXXXXX\")\"\n  printf 'Backup directory: %s\\n' \"$backup\"\n  cp \"$DB\" \"$backup/\"\n  if test -f \"$DB-wal\"; then cp \"$DB-wal\" \"$backup/\"; fi\n  npm install -g @openrig/cli@0.8.5\n  rig --version\n  rig daemon start --db \"$DB\"\n  rig daemon status\n  rig ps --nodes --rig {{rig}} --full\n)",
-    "note": "Keep the backup. The first start may take longer while indexes build. Use Export messages within 14 days to preserve older text."
+    "note": "Keep the backup. The first start may take longer while indexes build. Use Export messages within 14 days to preserve older text.",
+    "blocks": [
+      {
+        "label": "Manual daemon only · review the full script first",
+        "code": "# Manual daemon only. Use its original environment and database.\n(\n  set -eu\n  DB=\"$(rig config get db.path)\"\n  test -f \"$DB\"\n  STOP=\"$(rig daemon stop)\"\n  printf '%s\\n' \"$STOP\"\n  printf '%s\\n' \"$STOP\" | grep -Fxq 'Daemon stopped'\n  backup=\"$(mktemp -d \"$DB.before-0.8.5.XXXXXX\")\"\n  printf 'Backup directory: %s\\n' \"$backup\"\n  cp \"$DB\" \"$backup/\"\n  if test -f \"$DB-wal\"; then cp \"$DB-wal\" \"$backup/\"; fi\n  npm install -g @openrig/cli@0.8.5\n  rig --version\n  rig daemon start --db \"$DB\"\n  rig daemon status\n  rig ps --nodes --rig {{rig}} --full\n)"
+      }
+    ],
+    "source": "releases/tag/v0.8.0"
   },
   {
     "label": "Export messages",
@@ -3084,8 +3348,14 @@ const workflows=[
       "Export the rig and messages sent outside seats. Repeat for each rig.",
       "Check the two counts and protect the exported files."
     ],
-    "code": "(\n  set -eu\n  umask 077\n  dir=\"$(mktemp -d ./openrig-messages.XXXXXX)\"\n  printf 'Private export: %s\\n' \"$dir\"\n  rig queue outbox-list --rig {{rig}} --limit -1 --json > \"$dir/{{rig}}.json\"\n  rig queue outbox-list unknown --limit -1 --json > \"$dir/unknown.json\"\n  jq length \"$dir/{{rig}}.json\" \"$dir/unknown.json\"\n)",
-    "note": "After a 14-day grace period from the first 0.8.5 start, completed messages lose their text once 90 days old. Delivery metadata remains. Export each rig on each machine or set retention.send_log_text_days to 0 to keep all text. Downgrading cannot recover deleted text."
+    "note": "After a 14-day grace period from the first 0.8.5 start, completed messages lose their text once 90 days old. Delivery metadata remains. Export each rig on each machine or set retention.send_log_text_days to 0 to keep all text. Downgrading cannot recover deleted text.",
+    "blocks": [
+      {
+        "label": "Private export · requires jq",
+        "code": "(\n  set -eu\n  umask 077\n  dir=\"$(mktemp -d ./openrig-messages.XXXXXX)\"\n  printf 'Private export: %s\\n' \"$dir\"\n  rig queue outbox-list --rig {{rig}} --limit -1 --json > \"$dir/{{rig}}.json\"\n  rig queue outbox-list unknown --limit -1 --json > \"$dir/unknown.json\"\n  jq length \"$dir/{{rig}}.json\" \"$dir/unknown.json\"\n)"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/whats-new.md"
   },
   {
     "label": "Repair pane",
@@ -3096,8 +3366,22 @@ const workflows=[
       "If typing protection is active, get the person’s agreement to turn it off and restore that mode afterwards.",
       "Repair the binding, inspect status and retry the original send once."
     ],
-    "code": "rig seat status {{seat}} --json\nrig capture {{seat}} --lines 100\n\n# Only for a confirmed missing pane binding, with typing guard off:\nrig reconcile-session {{seat}} --repair-missing-pane --no-launch\nrig seat status {{seat}} --json\n\n# Retry the refused message once, then restore the previous guard mode.",
-    "note": "The repair keeps the current session and resume token. It refuses adopted seats, multiple panes/windows, changing pane observations and concurrent seat operations. Do not replace it with plain reconcile-session as a fallback: that adopts a new session row. For unclear panes use rig context get help."
+    "note": "The repair keeps the current session and resume token. It refuses adopted seats, multiple panes/windows, changing pane observations and concurrent seat operations. Do not replace it with plain reconcile-session as a fallback: that adopts a new session row. For unclear panes use rig context get help.",
+    "blocks": [
+      {
+        "label": "Inspect the live pane",
+        "code": "rig seat status {{seat}} --json\nrig capture {{seat}} --lines 100"
+      },
+      {
+        "label": "Only for a confirmed missing binding",
+        "code": "rig reconcile-session {{seat}} --repair-missing-pane --no-launch"
+      },
+      {
+        "label": "Verify before retrying",
+        "code": "rig seat status {{seat}} --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/reconcile-session.ts"
   },
   {
     "label": "Tune effort",
@@ -3108,8 +3392,26 @@ const workflows=[
       "Let the next managed continuation apply it; saving alone does not restart anything.",
       "Read launched and recorded effort after continuation."
     ],
-    "code": "rig seat effort {{seat}} --json\nrig seat set-effort {{seat}} --effort high --reason 'Complex implementation'\n\n# After the next managed launch, restore or handover:\nrig seat effort {{seat}} --json\n\n# To return to authored/default effort:\nrig seat set-effort {{seat}} --clear --reason 'Return to authored effort'",
-    "note": "Works with Claude Code, Codex and Pi. Pi receives --thinking; its recorded value needs Pi 0.99.0+. Requested, saved, launched and native evidence can differ. Model and account are separate choices."
+    "note": "Works with Claude Code, Codex and Pi. Pi receives --thinking; its recorded value needs Pi 0.99.0+. Requested, saved, launched and native evidence can differ. Model and account are separate choices.",
+    "blocks": [
+      {
+        "label": "Check current effort",
+        "code": "rig seat effort {{seat}} --json"
+      },
+      {
+        "label": "Save high effort",
+        "code": "rig seat set-effort {{seat}} --effort high --reason 'Complex implementation'"
+      },
+      {
+        "label": "Verify after the next launch",
+        "code": "rig seat effort {{seat}} --json"
+      },
+      {
+        "label": "Optional · reset to the authored default",
+        "code": "rig seat set-effort {{seat}} --clear --reason 'Return to authored effort'"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Move seat",
@@ -3117,11 +3419,29 @@ const workflows=[
     "desc": "Keep its address and work records, then adopt the folder.",
     "steps": [
       "Ask the agent to save durable context and wait for confirmation.",
-      "Set an absolute folder on the daemon host; review startup-file conflicts.",
+      "Set NEW_SEAT_CWD to an absolute path on the daemon host. Check for startup file conflicts.",
       "Adopt promptly with rebuild handover, then inspect the successor."
     ],
-    "code": "rig send {{seat}} 'From the project owner. Save task state, results and next steps before moving working folders.'\n\n# Wait for saved state. Set NEW_SEAT_CWD to the absolute target folder.\nrig seat set-cwd {{seat}} --cwd \"$NEW_SEAT_CWD\" --reason 'Move working folder'\nrig seat handover {{seat}} --source rebuild --reason 'Adopt saved working folder' --operator project-owner\nrig seat status {{seat}} --json\nrig capture {{seat}} --lines 100",
-    "note": "set-cwd leaves the live process in its old folder, but background collection and compaction may already use the new one. Do not use down/up or a fork to adopt it: those can resume an old conversation in the wrong project directory. Old files stay in place. Check that the successor read its handover packet."
+    "note": "set-cwd leaves the live process in its old folder, but background collection and compaction may already use the new one. Do not use down/up or a fork to adopt it: those can resume an old conversation in the wrong project directory. Old files stay in place. Check that the successor read its handover packet.",
+    "blocks": [
+      {
+        "label": "Request a checkpoint",
+        "code": "rig send {{seat}} 'From the project owner. Save task state, results and next steps before moving working folders.'"
+      },
+      {
+        "label": "After confirmation · set the absolute path",
+        "code": "rig seat set-cwd {{seat}} --cwd \"${NEW_SEAT_CWD:?Set NEW_SEAT_CWD first}\" --reason 'Move working folder'"
+      },
+      {
+        "label": "Hand over to a successor",
+        "code": "rig seat handover {{seat}} --source rebuild --reason 'Adopt saved working folder' --operator project-owner"
+      },
+      {
+        "label": "Verify the new seat",
+        "code": "rig seat status {{seat}} --json\nrig capture {{seat}} --lines 100"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Compact Claude",
@@ -3132,8 +3452,26 @@ const workflows=[
       "Trigger once; answer ordinary approval prompts within the shared 180-second deadline.",
       "Confirm the restore request or context drop and verify current work after refocus."
     ],
-    "code": "rig compact {{seat}} --state --json\n\n# Only if no preparation is active, for a Claude seat:\nrig compact {{seat}} --json\nrig compact {{seat}} --state --json\nrig capture {{seat}} --lines 100\n\n# If a pending preparation needs to be stopped:\n# rig compact {{seat}} --cancel --json",
-    "note": "Claude only; the request can wait up to 240 seconds. submitted, unconfirmed means delivery, not proof that compaction ran. Refocus can miss current work, so re-read the task and source documents. Cancel an active preparation before retrying; cancellation cannot undo a submitted command. Managed compaction survives daemon restarts. In 0.8.5 it holds for typed or unreadable input. Retry manual compaction when the composer is clear. A held restore resumes automatically. If restoration remains owed, inspect --state and the saved restore map before any manual restore request; do not repeat /compact just because the request is delayed. 0.7.2 reports the owed stage and delivery result and grants reads of managed restore files at next launch/resume. Relative custom message paths and other restore actions can still ask for approval."
+    "note": "Claude only; the request can wait up to 240 seconds. submitted, unconfirmed means delivery, not proof that compaction ran. Refocus can miss current work, so re-read the task and source documents. Cancel an active preparation before retrying; cancellation cannot undo a submitted command. Managed compaction survives daemon restarts. In 0.8.5 it holds for typed or unreadable input. Retry manual compaction when the composer is clear. A held restore resumes automatically. If restoration remains owed, inspect --state and the saved restore map before any manual restore request; do not repeat /compact just because the request is delayed.",
+    "blocks": [
+      {
+        "label": "Check pending preparation",
+        "code": "rig compact {{seat}} --state --json"
+      },
+      {
+        "label": "Only when clear · trigger once",
+        "code": "rig compact {{seat}} --json"
+      },
+      {
+        "label": "Check the result",
+        "code": "rig compact {{seat}} --state --json\nrig capture {{seat}} --lines 100"
+      },
+      {
+        "label": "Optional · cancel pending preparation",
+        "code": "rig compact {{seat}} --cancel --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/compact.ts"
   },
   {
     "label": "Control input",
@@ -3144,8 +3482,26 @@ const workflows=[
       "Wait for pending=false before relying on it.",
       "Inspect held messages; changing mode does not replay them."
     ],
-    "code": "rig seat status {{seat}} --json\nrig seat set-typing-guard {{seat}} --mode openrig-urgent --reason 'Allow notices and urgent work'\nrig seat status {{seat}} --json\nrig seat held-messages {{seat}} --json\n\n# Optional, independent peer policy:\nrig seat set-terminal-policy {{seat}} --preset no-peer-interventions --reason 'Keep peer interventions under operator control' --operator project-owner --json",
-    "note": "off allows automatic input; draft-aware protects drafts; openrig-urgent allows OpenRig notices and urgent messages; urgent-only allows urgent messages; hold stops automatic input. sends-only allows deliberate sends but holds OpenRig notices. Terminal policy does not change native permissions or typing protection."
+    "note": "off allows automatic input; draft-aware protects drafts; openrig-urgent allows OpenRig notices and urgent messages; urgent-only allows urgent messages; hold stops automatic input. sends-only allows deliberate sends but holds OpenRig notices. Terminal policy does not change native permissions or typing protection.",
+    "blocks": [
+      {
+        "label": "Inspect the current guard",
+        "code": "rig seat status {{seat}} --json"
+      },
+      {
+        "label": "Allow notices and urgent work",
+        "code": "rig seat set-typing-guard {{seat}} --mode openrig-urgent --reason 'Allow notices and urgent work'"
+      },
+      {
+        "label": "Check held messages",
+        "code": "rig seat status {{seat}} --json\nrig seat held-messages {{seat}} --json"
+      },
+      {
+        "label": "Optional · restrict peer interventions separately",
+        "code": "rig seat set-terminal-policy {{seat}} --preset no-peer-interventions --reason 'Keep peer interventions under operator control' --operator project-owner --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Quiet hours",
@@ -3156,8 +3512,26 @@ const workflows=[
       "Save quiet hours in an explicit timezone.",
       "Read the rule and optionally reduce Slack to alerted asks."
     ],
-    "code": "rig gateway human list --json\nrig gateway human quiet set \"$HUMAN_ID\" --daily 22:00-07:00 --tz Europe/Warsaw --actor project-owner --json\nrig gateway human quiet show \"$HUMAN_ID\" --json\n\n# Optional: ordinary asks stay in the TUI Feed.\nrig gateway human set \"$HUMAN_ID\" slack-subscription urgent-only --actor project-owner",
-    "note": "Every ask reaches the TUI Feed. Slack defaults to every ask; urgent-only selects --alert asks. Quiet mode holds routine asks and releases each once. Before downgrading to 0.7.0, save and unset Slack subscription choices; other subscriptions entries can still prevent that older version loading the registry."
+    "note": "Every ask reaches the TUI Feed. Slack defaults to every ask; urgent-only selects --alert asks. Quiet mode holds routine asks and releases each once. Before downgrading to 0.7.0, save and unset Slack subscription choices; other subscriptions entries can still prevent that older version loading the registry.",
+    "blocks": [
+      {
+        "label": "Find the person ID",
+        "code": "rig gateway human list --json"
+      },
+      {
+        "label": "Set the schedule · adjust the time zone",
+        "code": "rig gateway human quiet set \"${HUMAN_ID:?Set HUMAN_ID first}\" --daily 22:00-07:00 --tz Europe/Warsaw --actor project-owner --json"
+      },
+      {
+        "label": "Check the saved schedule",
+        "code": "rig gateway human quiet show \"${HUMAN_ID:?Set HUMAN_ID first}\" --json"
+      },
+      {
+        "label": "Optional · restrict Slack delivery",
+        "code": "rig gateway human set \"${HUMAN_ID:?Set HUMAN_ID first}\" slack-subscription urgent-only --actor project-owner"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/gateway.ts"
   },
   {
     "label": "Seat skills",
@@ -3168,44 +3542,128 @@ const workflows=[
       "Apply the reconciled list when the seat can receive it.",
       "Verify status and the delivered instructions."
     ],
-    "code": "rig skill loadout --seat {{seat}} --json\nrig skill loadout --seat {{seat}} --apply --json\nrig seat status {{seat}} --json",
-    "note": "Team skills live in seat storage outside the repository. Claude needs 2.1.280+. Folder mode --runtime codex --cwd . is still available for explicit project loadouts. Reading a loadout alone does not deliver it."
+    "note": "Team skills live in seat storage outside the repository. Claude needs 2.1.280+. Folder mode --runtime codex --cwd . is still available for explicit project loadouts. Reading a loadout alone does not deliver it.",
+    "blocks": [
+      {
+        "label": "Inspect the loadout",
+        "code": "rig skill loadout --seat {{seat}} --json"
+      },
+      {
+        "label": "Apply after review",
+        "code": "rig skill loadout --seat {{seat}} --apply --json"
+      },
+      {
+        "label": "Check seat status",
+        "code": "rig seat status {{seat}} --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/skill.ts"
   },
   {
     "label": "Live edges",
     "title": "Change one team relationship while it runs",
     "desc": "Use logical IDs from your team and retain the returned edge ID.",
     "steps": [
-      "Replace dev.owner and dev.backend with existing logical IDs.",
+      "Set FROM_ID and TO_ID to existing logical seat IDs. Choose a relationship that does not already exist.",
       "Preview the edge, then apply it once.",
       "Use the returned ID to preview and remove that exact edge if needed."
     ],
-    "code": "rig edge add {{rig}} dev.owner dev.backend --kind delegates_to --plan --json\nrig edge add {{rig}} dev.owner dev.backend --kind delegates_to --json\n\n# Set EDGE_ID from the add result before removal.\nrig edge remove {{rig}} \"$EDGE_ID\" --plan --json\n# rig edge remove {{rig}} \"$EDGE_ID\" --json",
-    "note": "Adding an existing edge is a no-op. Seats and sessions do not change. Other kinds include collaborates_with, can_observe, spawned_by and escalates_to."
+    "note": "Adding an existing edge is a no-op. Seats and sessions do not change. Other kinds include collaborates_with, can_observe, spawned_by and escalates_to.",
+    "blocks": [
+      {
+        "label": "Preview the proposed relationship",
+        "code": "rig edge add {{rig}} \"${FROM_ID:?Set FROM_ID first}\" \"${TO_ID:?Set TO_ID first}\" --kind delegates_to --plan --json"
+      },
+      {
+        "label": "Apply after review",
+        "code": "rig edge add {{rig}} \"${FROM_ID:?Set FROM_ID first}\" \"${TO_ID:?Set TO_ID first}\" --kind delegates_to --json"
+      },
+      {
+        "label": "Optional · preview removal of an edge you created",
+        "code": "rig edge remove {{rig}} \"${EDGE_ID:?Set EDGE_ID first}\" --plan --json"
+      },
+      {
+        "label": "Remove only the edge you created",
+        "code": "rig edge remove {{rig}} \"${EDGE_ID:?Set EDGE_ID first}\" --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/edge.ts"
   },
   {
     "label": "Seat accounts",
     "title": "Give each seat its own account home",
     "desc": "Authenticate natively, then record absolute homes in the spec.",
     "steps": [
-      "Create and sign in to a separate home on the daemon host.",
+      "Set CLAUDE_ACCOUNT_HOME or CODEX_ACCOUNT_HOME to a separate absolute directory on the daemon host. Sign in with the matching command.",
       "Merge the member env into your existing YAML and validate it.",
       "Save work before relaunching from the edited YAML; inspect home and source."
     ],
-    "code": "# Set these to separate absolute directories on the daemon host.\nCLAUDE_CONFIG_DIR=\"$CLAUDE_ACCOUNT_HOME\" claude\nCODEX_HOME=\"$CODEX_ACCOUNT_HOME\" codex login\n\n# Merge into the matching YAML members (replace these example paths):\n# env:\n#   CLAUDE_CONFIG_DIR: /absolute/path/to/claude-account\n# For a Codex member instead:\n# env:\n#   CODEX_HOME: /absolute/path/to/codex-account\n\nrig spec validate {{spec}} --json\n# Apply via the Reload YAML workflow after saving work.\nrig seat status {{seat}} --json\nrig provider status --json",
-    "note": "Member env wins over rig env. Relative paths are ignored and reported. up --env cannot set these homes. Changing homes does not copy login or conversation history. Keep credentials out of YAML; live usage refresh reads daemon logins."
+    "note": "Member env wins over rig env. Relative paths are ignored and reported. up --env cannot set these homes. Changing homes does not copy login or conversation history. Keep credentials out of YAML; live usage refresh reads daemon logins.",
+    "blocks": [
+      {
+        "label": "Claude Code · use a dedicated home",
+        "code": "CLAUDE_CONFIG_DIR=\"${CLAUDE_ACCOUNT_HOME:?Set CLAUDE_ACCOUNT_HOME first}\" claude"
+      },
+      {
+        "label": "Codex · use a dedicated home",
+        "code": "CODEX_HOME=\"${CODEX_ACCOUNT_HOME:?Set CODEX_ACCOUNT_HOME first}\" codex login"
+      },
+      {
+        "label": "Claude member YAML",
+        "code": "env:\n  CLAUDE_CONFIG_DIR: /absolute/path/to/claude-account"
+      },
+      {
+        "label": "Codex member YAML · alternative",
+        "code": "env:\n  CODEX_HOME: /absolute/path/to/codex-account"
+      },
+      {
+        "label": "Validate before Reload YAML",
+        "code": "rig spec validate {{spec}} --json"
+      },
+      {
+        "label": "Verify after relaunch",
+        "code": "rig seat status {{seat}} --json\nrig provider status --json"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/rig-spec.md"
   },
   {
     "label": "Switch account",
     "title": "Move a seat to another login",
     "desc": "Keep the runtime and conversation; review platform and shared-home effects.",
     "steps": [
-      "Save work and inspect the effective home.",
-      "Precheck a saved account in that home (Codex, Linux only).",
-      "Switch once, then follow the printed peer restarts and account verification."
+      "Save work. Check which seats share this home. A Codex switch changes the login for all of them on Linux or macOS.",
+      "Choose one provider. For Codex use a saved account name. For Claude use a private 0600 token file and a label.",
+      "Run the selected precheck before switching. Follow any instructions for peer restarts and verify the resulting login."
     ],
-    "code": "rig seat status {{seat}} --json\nrig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"\nrig provider precheck --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json\n# After reviewing a safe precheck:\nrig provider switch --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json\n\n# After a completed tool turn:\nrig seat restart {{seat}} --keep-conversation --verify --expect-account \"$ACCOUNT_LABEL\" --json\n\n# Claude alternative: absolute 0600 token file from claude setup-token.\n# rig provider precheck --seat {{seat}} --to-account \"$ACCOUNT_LABEL\" --token-file \"$CLAUDE_TOKEN_FILE\" --json\n# rig provider switch --seat {{seat}} --to-account \"$ACCOUNT_LABEL\" --token-file \"$CLAUDE_TOKEN_FILE\" --json\n# rig provider switch --seat {{seat}} --stored-login --json",
-    "note": "Codex backs up the current login as before-switch-<time>; shared-home peers need the printed restarts. Claude keeps the token path and label, snapshots and relaunches; in-flight work does not carry over. On unknown outcome inspect status/recovery instead of retrying. Token labels do not verify identity."
+    "note": "Codex backs up the current login as before-switch-<time>; shared-home peers need the printed restarts. Claude keeps the token path and label, snapshots and relaunches; in-flight work does not carry over. On unknown outcome inspect status/recovery instead of retrying. Token labels do not verify identity.",
+    "blocks": [
+      {
+        "label": "Check the seat and its Codex home",
+        "code": "rig seat status {{seat}} --json\nrig auth list --runtime codex --codex-home \"${CODEX_ACCOUNT_HOME:?Set CODEX_ACCOUNT_HOME first}\""
+      },
+      {
+        "label": "Preview the Codex switch",
+        "code": "rig provider precheck --seat {{seat}} --to-account \"${ACCOUNT_NAME:?Set ACCOUNT_NAME first}\" --json"
+      },
+      {
+        "label": "Switch only after a safe preview",
+        "code": "rig provider switch --seat {{seat}} --to-account \"${ACCOUNT_NAME:?Set ACCOUNT_NAME first}\" --json"
+      },
+      {
+        "label": "Verify after a completed tool turn",
+        "code": "rig seat restart {{seat}} --keep-conversation --verify --expect-account \"${ACCOUNT_LABEL:?Set ACCOUNT_LABEL first}\" --json"
+      },
+      {
+        "label": "Claude alternative · preview a private token file",
+        "code": "rig provider precheck --seat {{seat}} --to-account \"${ACCOUNT_LABEL:?Set ACCOUNT_LABEL first}\" --token-file \"${CLAUDE_TOKEN_FILE:?Set CLAUDE_TOKEN_FILE first}\" --json"
+      },
+      {
+        "label": "Claude alternative · apply after review",
+        "code": "rig provider switch --seat {{seat}} --to-account \"${ACCOUNT_LABEL:?Set ACCOUNT_LABEL first}\" --token-file \"${CLAUDE_TOKEN_FILE:?Set CLAUDE_TOKEN_FILE first}\" --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/provider.ts"
   },
   {
     "label": "Switch runtime",
@@ -3216,20 +3674,56 @@ const workflows=[
       "Start the target successor and wait for handover confirmation.",
       "Inspect status; recover an interrupted switch before resending retained input."
     ],
-    "code": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --dry-run --json\nrig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --json\nrig seat status {{seat}} --json\n# Only if an interrupted switch is reported:\n# rig seat set-runtime {{seat}} --recover --json",
-    "note": "Use --runtime codex for the reverse direction. Keeps address, edges and work claims, but starts a new conversation, replaces pane/scrollback and clears source model, effort, Codex profile and permission choice. Two processes run until cutover. YAML is unchanged. Claude launch additions/startup slash commands are not applied; inspect the handover."
+    "note": "Use --runtime codex for the reverse direction. Keeps address, edges and work claims, but starts a new conversation, replaces pane/scrollback and clears source model, effort, Codex profile and permission choice. Two processes run until cutover. YAML is unchanged. Claude launch additions/startup slash commands are not applied; inspect the handover.",
+    "blocks": [
+      {
+        "label": "Preview the handover",
+        "code": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --dry-run --json"
+      },
+      {
+        "label": "Start the reviewed switch",
+        "code": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --json"
+      },
+      {
+        "label": "Check the successor",
+        "code": "rig seat status {{seat}} --json"
+      },
+      {
+        "label": "Only for an interrupted switch",
+        "code": "rig seat set-runtime {{seat}} --recover --json"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "Claude rules",
     "title": "Give a Claude seat its own tool rules",
     "desc": "Record allow/deny rules without editing shared project settings.",
     "steps": [
-      "Create a JSON file with allow and deny lists.",
+      "Save the example JSON as a file, review it and set CLAUDE_RULES_FILE to its path.",
       "Save rules and mirror them in member claude_permissions in YAML.",
       "Apply at the next managed launch/resume and inspect seat status."
     ],
-    "code": "# Example rules file (set CLAUDE_RULES_FILE to its path):\n# {\"allow\":[\"Read(*)\"],\"deny\":[\"Bash(git push:*)\"]}\nrig seat set-permissions {{seat}} --rules \"$CLAUDE_RULES_FILE\" --reason 'Seat tool rules' --json\nrig seat status {{seat}} --json\n\n# Equivalent member YAML:\n# claude_permissions:\n#   allow: [\"Read(*)\"]\n#   deny: [\"Bash(git push:*)\"]",
-    "note": "Choose --rules or --mode, not both. Rules apply next launch/resume, not to the running process; empty lists clear them. Allows do not withdraw inherited grants; full_bypass denies are not guaranteed. Rules are not OS/credential isolation. Before downgrading to pre-#1914 code, set equivalent native Claude rules: older launch code drops stored seat denies."
+    "note": "Choose --rules or --mode, not both. Rules apply next launch/resume, not to the running process; empty lists clear them. Allows do not withdraw inherited grants; full_bypass denies are not guaranteed. Rules are not OS/credential isolation. Before downgrading to pre-#1914 code, set equivalent native Claude rules: older launch code drops stored seat denies.",
+    "blocks": [
+      {
+        "label": "JSON rules file · review access first",
+        "code": "{\"allow\":[\"Read(*)\"],\"deny\":[\"Bash(git push:*)\"]}"
+      },
+      {
+        "label": "Apply the selected rules file",
+        "code": "rig seat set-permissions {{seat}} --rules \"${CLAUDE_RULES_FILE:?Set CLAUDE_RULES_FILE first}\" --reason 'Seat tool rules' --json"
+      },
+      {
+        "label": "Inspect settings",
+        "code": "rig seat status {{seat}} --json"
+      },
+      {
+        "label": "Equivalent member YAML",
+        "code": "claude_permissions:\n  allow: [\"Read(*)\"]\n  deny: [\"Bash(git push:*)\"]"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/commands/seat.ts"
   },
   {
     "label": "MCP handoff",
@@ -3240,24 +3734,124 @@ const workflows=[
       "Hand off work held by this seat, or unclaim it to return it to pending.",
       "Read the original item to follow its successor; reconcile timeouts before retrying."
     ],
-    "code": "# MCP tool calls in your assistant, not shell commands:\nrig_whoami({})\nrig_queue_handoff({\"qitemId\":\"<held-row>\",\"to\":\"<next-seat>\",\"note\":\"Ready for review\"})\nrig_queue_show({\"qitemId\":\"<held-row>\"})\n\n# Alternative for a claimed row you will not finish:\nrig_queue_unclaim({\"qitemId\":\"<claimed-row>\",\"reason\":\"Return to destination queue\"})",
-    "note": "Handoff closes the held item and creates a linked successor in chainOfRecord; do not manually close/create a replacement. Unclaim returns an in-progress item to pending for its destination. HTTP uses the grant's seat; stdio uses OPENRIG_SESSION_NAME. A handoff timeout requires reading the original row first."
+    "note": "Handoff closes the held item and creates a linked successor in chainOfRecord; do not manually close/create a replacement. Unclaim returns an in-progress item to pending for its destination. HTTP uses the grant's seat; stdio uses OPENRIG_SESSION_NAME. A handoff timeout requires reading the original row first.",
+    "blocks": [
+      {
+        "label": "MCP · check the acting seat",
+        "code": "rig_whoami({})"
+      },
+      {
+        "label": "MCP · hand off a held item",
+        "code": "rig_queue_handoff({\"qitemId\":\"<held-row>\",\"to\":\"<next-seat>\",\"note\":\"Ready for review\"})"
+      },
+      {
+        "label": "MCP · follow the successor",
+        "code": "rig_queue_show({\"qitemId\":\"<held-row>\"})"
+      },
+      {
+        "label": "MCP alternative · return a claimed item",
+        "code": "rig_queue_unclaim({\"qitemId\":\"<claimed-row>\",\"reason\":\"Return to destination queue\"})"
+      }
+    ],
+    "source": "blob/v0.8.5/packages/cli/src/mcp-server.ts"
   },
   {
     "label": "Network",
     "title": "Check a seat’s network peers",
     "desc": "Verify a binding before sending work across machines.",
     "steps": [
-      "Confirm the hub is updated and the machine is enrolled.",
-      "Find the connected seat in the status output. If needed, use the Connect an enrolled seat command first.",
-      "Enter its binding ID and check the returned peer addresses."
+      "Confirm the network hub is updated and the machine is enrolled.",
+      "Find the connected seat. If needed, use Connect an enrolled seat in the command reference.",
+      "Set BINDING_ID to the binding from the status output and list its peers."
     ],
-    "code": "rig network status --json\nprintf 'Binding ID: '\nread -r BINDING_ID && test -n \"$BINDING_ID\" && rig network peers \"$BINDING_ID\" --json",
-    "note": "Use the full pod-seat@rig@location address. A request returns through a local queue item. Keep the same request ID for retries."
+    "note": "Use the full pod-seat@rig@location address. A request returns through a local queue item. Keep the same request ID for retries.",
+    "blocks": [
+      {
+        "label": "Inspect bindings",
+        "code": "rig network status --json"
+      },
+      {
+        "label": "Set BINDING_ID first · then list peers",
+        "code": "rig network peers \"${BINDING_ID:?Set BINDING_ID first}\" --json"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/network-connector.md"
+  },
+  {
+    "label": "Install CLI",
+    "title": "Install OpenRig and start Studio",
+    "desc": "Use this path for a new installation from a terminal. For an existing installation, see Upgrade.",
+    "steps": [
+      "Check Node.js and npx. Use Node 22.14+ in the 22.x line or Node 24. Prefer Node 22 on Apple silicon.",
+      "Install the CLI and preview setup. Choose both for the stock starter team. For a single provider, replace both with claude or codex in both commands.",
+      "Review changes to tmux, Herdr and provider tools. Run setup, resolve any sign-in issues, then start the daemon and check Studio."
+    ],
+    "note": "Use macOS or Linux, or WSL2 on Windows. Setup can install missing tools and edit ~/.tmux.conf. Starting agents can change provider settings. Review the official setup guide first.",
+    "blocks": [
+      {
+        "label": "Check prerequisites",
+        "code": "node --version\nnpx --version"
+      },
+      {
+        "label": "Install the pinned CLI",
+        "code": "npm install -g @openrig/cli@0.8.5 && rig --version"
+      },
+      {
+        "label": "Preview setup",
+        "code": "rig setup --providers both --dry-run"
+      },
+      {
+        "label": "Apply the reviewed setup",
+        "code": "rig setup --providers both"
+      },
+      {
+        "label": "Start OpenRig",
+        "code": "rig daemon start"
+      },
+      {
+        "label": "Check the kernel and open Studio",
+        "code": "rig status\nrig ps --nodes --rig kernel\nrig ui open"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/getting-started.md"
+  },
+  {
+    "label": "Launch YAML",
+    "title": "Launch a team from YAML",
+    "desc": "For a custom team, set the spec path and rig name in Customize examples.",
+    "steps": [
+      "Check the CLI and daemon; start the daemon if stopped.",
+      "Validate and preview the spec, then launch.",
+      "Inspect seats and open terminals for native prompts."
+    ],
+    "note": "Review the working directory, models and permissions. If a team is already running, use Reload YAML to apply changes or Resume work to reconnect.",
+    "blocks": [
+      {
+        "label": "Check the installation",
+        "code": "rig --version\nrig daemon status"
+      },
+      {
+        "label": "Only if stopped",
+        "code": "rig daemon start"
+      },
+      {
+        "label": "Validate and preview",
+        "code": "rig spec validate {{spec}} --json && rig up {{spec}} --cwd . --plan"
+      },
+      {
+        "label": "Launch after review",
+        "code": "rig up {{spec}} --cwd ."
+      },
+      {
+        "label": "Check the team",
+        "code": "rig ps --nodes --rig {{rig}} --full\nrig terminal open {{rig}}"
+      }
+    ],
+    "source": "blob/v0.8.5/docs/reference/rig-spec.md"
   }
 ];
 const groups = [
-  ["Getting started", [0,1,2,3,4]],
+  ["Getting started", [0,31,1,2,32,3,4]],
   ["Daily work", [5,6,9,7,29,30]],
   ["Recovery", [8,10,11,12,17,20]],
   ["Team settings", [13,14,18,19,21,22,23,24]],
@@ -3281,7 +3875,7 @@ const paths = {
 function icon(name){
   return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
 }
-const shortcuts = [[0,"Set up OpenRig"],[1,"Launch from YAML"],[5,"Queue work for a seat"],[9,"Return to your team"]];
+const shortcuts = [[0,"Set up OpenRig"],[1,"Try the starter team"],[5,"Queue work for a seat"],[9,"Return to your team"]];
 function workflowIcon(i,g){
   return ["terminal","launch","studio","bundle","folder","task","chat"][i] ||
     ["terminal","task","resume","team","account","maintenance"][g];
@@ -3298,7 +3892,7 @@ function workflowList(){
   const q=normalize($("#find-flow").value||"").trim();
   let html="";
   groups.forEach(([label,ids],g)=>{
-    const matches=ids.filter(i=>normalize([label,workflows[i].label,workflows[i].title,workflows[i].desc].join(" ")).includes(q));
+    const matches=ids.filter(i=>normalize([label,workflows[i].label,workflows[i].title,workflows[i].desc,...workflows[i].blocks.map(b=>b.code)].join(" ")).includes(q));
     if(!matches.length)return;
     html+='<div class="group-label">'+label+'</div>';
     for(const i of matches){
@@ -3319,8 +3913,10 @@ function renderWorkflow(){
     '<div class="workflow-info"><div class="eyebrow">'+workflowIconHTML(i,g)+groups[g][0]+'</div>'+
     '<h3 id="flow-title">'+escapeHTML(w.title)+'</h3><p>'+escapeHTML(w.desc)+'</p><ol>'+
     w.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join("")+'</ol></div>'+
-    '<div class="command"><div class="shell"><span>'+icon("terminal")+'Shell</span>'+copyButton("workflow")+'</div>'+
-    '<pre>'+shellText(command(w.code))+'</pre></div>'+
+    '<div class="flow-reference"><a target="_blank" rel="noopener" href="https://github.com/mvschwarz/openrig/'+w.source+'">'+
+      (i===15?'Service upgrade instructions':w.source.endsWith('.ts')?'Official CLI source':'Official guide')+' ↗</a></div>'+
+    w.blocks.map((block,n)=>'<div class="command"><div class="shell"><span>'+icon("terminal")+escapeHTML(block.label)+'</span>'+
+      copyButton("step-"+n)+'</div><pre>'+shellText(command(block.code))+'</pre></div>').join("")+
     '<p class="workflow-note"><strong>Notes</strong> &nbsp;'+escapeHTML(w.note)+'</p>';
 }
 $("#workflow-picker").innerHTML=groups.map(([label,ids])=>'<optgroup label="'+label+'">'+
@@ -3351,7 +3947,7 @@ const page=document.documentElement.cloneNode(true);
 for(const id of ["quick","workflow-tabs","workflow-panel","workflow-picker","command-list","categories"])page.querySelector("#"+id).replaceChildren();
 page.querySelector(".settings").open=false;
 const blob=new Blob(["<!DOCTYPE html>\n"+page.outerHTML],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="openrig-cheatsheet.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast("HTML downloaded.");}
-document.addEventListener("click",e=>{const cat=e.target.closest("[data-cat]");if(cat){state.category=cat.dataset.cat;renderCategories();render();return;}const filter=e.target.closest("[data-filter]");if(filter){state.filter=filter.dataset.filter;render();return;}const b=e.target.closest("[data-copy]");if(b){copy(command(b.dataset.copy==="workflow"?workflows[state.workflow].code:entries[Number(b.dataset.copy)].cmd),b);return;}const w=e.target.closest("[data-workflow]");if(w){state.workflow=Number(w.dataset.workflow);renderWorkflow();$("#workflow-tab-"+state.workflow).focus({preventScroll:true});if($("#workflow-panel").getBoundingClientRect().top<65)$("#workflow-panel").scrollIntoView();return;}if(e.target.closest("#reset"))reset();});
+document.addEventListener("click",e=>{const cat=e.target.closest("[data-cat]");if(cat){state.category=cat.dataset.cat;renderCategories();render();return;}const filter=e.target.closest("[data-filter]");if(filter){state.filter=filter.dataset.filter;render();return;}const b=e.target.closest("[data-copy]");if(b){copy(command(b.dataset.copy.startsWith("step-")?workflows[state.workflow].blocks[Number(b.dataset.copy.slice(5))].code:entries[Number(b.dataset.copy)].cmd),b);return;}const w=e.target.closest("[data-workflow]");if(w){state.workflow=Number(w.dataset.workflow);renderWorkflow();$("#workflow-tab-"+state.workflow).focus({preventScroll:true});if($("#workflow-panel").getBoundingClientRect().top<84)$("#workflow-panel").scrollIntoView();return;}if(e.target.closest("#reset"))reset();});
 function reset(){state.category="all";state.filter="all";state.query="";$("#search").value="";renderCategories();render();}
 $("#search").addEventListener("input",e=>{state.query=e.target.value;render();});
 $("#clear").addEventListener("click",()=>{state.query="";$("#search").value="";render();$("#search").focus();});
