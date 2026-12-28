@@ -145,7 +145,7 @@ claude_permissions:
   deny: ["Bash(git push:*)"]
 ```
 
-Choose exactly one of `--mode` or `--rules`. Rules are audited and apply on the next managed launch/resume; the running process and shared project settings do not change. Empty lists clear seat rules. Allows do not withdraw broader inherited grants; denies are not guaranteed in `full_bypass`. These are native Claude tool rules, not OS or credential isolation. Native checks used Claude Code 2.1.309. Before downgrading to code before #1914, set equivalent native rules: older launch code omits stored seat denies. Codex's per-member counterpart is not in this release.
+Choose one per call from `--mode`, `--rules`, `--auto-mode`, `--clear-auto-mode`, `--codex-permissions` and `--codex-profile`. Claude rules support allow, ask and deny lists. Rules are audited and apply on the next managed launch/resume; the running process and shared project settings do not change. Empty lists clear seat rules. Allows do not withdraw broader inherited grants; denies are not guaranteed in `full_bypass`. These are native Claude tool rules, not OS or credential isolation. Native checks used Claude Code 2.1.309. Before downgrading to code before #1914, set equivalent native rules: older launch code omits stored seat denies. For Codex, use `--codex-permissions` with a reviewed sandbox or filesystem policy file, or select a native profile with `--codex-profile`.
 
 ### Restore, resume and fresh conversations
 
@@ -279,22 +279,25 @@ Available workflows:
 
 `rig ask` searches retained history. `rig ask --wake` executes a one-shot agent and uses runtime quota; check its account of the past against current source documents. The video is a conceptual guide; check command syntax with your installed CLI.
 
-There are 33 workflows. The command browser has 251 examples in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
+There are 33 workflows. The command browser has 312 examples (305 OpenRig commands and seven companion shell examples) in 14 categories, with search, operation filters, copy buttons and source links. Commands are copied as text; the page does not execute them.
 
 ## Quick commands
 
-Replace `my-project` and `dev-owner` with names from your own team.
+Replace `starter` and `dev-build` with names from your own team.
 
 ```sh
 rig --version
 rig daemon status
-rig ps --nodes --rig my-project --full
-rig queue list -A --destination dev-owner@my-project
-rig capture dev-owner@my-project --lines 100
-rig terminal open my-project
+rig ps
+rig ps --nodes --rig starter --full
+rig queue list -A --destination dev-build@starter
+rig capture dev-build@starter --lines 100
+rig terminal open starter
 ```
 
-`rig up my-project --existing` uses saved configuration. Launch from the YAML file to apply edits. `--fresh` starts new native conversations and takes logical seat IDs such as `dev.owner`, rather than session addresses such as `dev-owner@my-project`.
+`rig ps` lists non-archived rigs. Use `rig ps --nodes -A` for seats across all rigs.
+
+`rig up starter --existing` uses saved configuration. Launch from the YAML file to apply edits. `--fresh` starts new native conversations and takes logical seat IDs such as `dev.build`, rather than session addresses such as `dev-build@starter`.
 
 `rig down` asks before stopping the rig you are inside; noninteractive use must confirm with `--yes`. Start the daemon before `rig up --plan`. `rig ps --nodes` adds an ATTN column, so prefer JSON for scripts.
 

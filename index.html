@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenRig Cheatsheet</title>
-<meta name="description" content="A practical OpenRig CLI reference. 251 examples, 14 categories and 33 common workflows. Targets OpenRig 0.8.5.">
+<meta name="description" content="A practical OpenRig CLI reference. 312 examples, 14 categories and 33 common workflows. Targets OpenRig 0.8.5.">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b2421'/%3E%3Cpath d='M8 10l6 6-6 6m10 0h7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
 <script>
@@ -189,8 +189,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
 <main>
 <section class="wrap" id="workflows">
   <div class="heading">
-    <div><h1>Common workflows</h1><p>33 workflows and 251 command examples for OpenRig. Copy one step at a time.</p></div>
-    <details class="settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h6m5 0h7M3 17h11m5 0h2M9 5h5v4H9zM14 15h5v4h-5z"/></svg>Customize examples</summary><div class="settings-grid"><span id="settings-preview">starter / dev-build</span><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="starter" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option selected value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="gpt-6.1-sol" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
+    <div><h1>Common workflows</h1><p>33 workflows and 312 command examples for OpenRig. Copy one step at a time.</p></div>
+    <details class="settings"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h6m5 0h7M3 17h11m5 0h2M9 5h5v4H9zM14 15h5v4h-5z"/></svg>Customize examples</summary><div class="settings-grid"><span id="settings-preview">starter / dev-build</span><div><label for="rig-name">Rig name</label><input id="rig-name" class="field mono" value="starter" pattern="[a-zA-Z0-9_-]+" title="Use letters, numbers, hyphens or underscores; dots are refused by OpenRig." spellcheck="false"></div><div><label for="seat-name">Task owner / target seat</label><select id="seat-name" class="field"><option value="dev-owner">dev-owner</option><option value="dev-backend">dev-backend</option><option value="dev-frontend">dev-frontend</option><option value="dev-check">dev-check</option><option selected value="dev-build">dev-build</option><option value="dev-review">dev-review</option><option value="orch-lead">orch-lead</option></select></div><div><label for="spec-path">Rig spec</label><input id="spec-path" class="field mono" value="./openrig/rig.yaml" spellcheck="false"></div><div><label for="model-name">Model</label><input id="model-name" class="field mono" value="claude-fable-5" pattern="[a-zA-Z0-9_.:-]+" spellcheck="false"></div></div></details>
   </div>
   <div class="quick" id="quick" role="group" aria-label="Workflow shortcuts"></div>
   <div class="desk">
@@ -202,7 +202,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     <section class="workflow-panel" id="workflow-panel" aria-labelledby="flow-title"></section>
   </div>
 </section>
-<section class="command-reference" id="commands"><div class="wrap"><h2>Command reference</h2><p>Search 251 examples across 14 categories. Press <kbd>/</kbd> to jump to search.</p>
+<section class="command-reference" id="commands"><div class="wrap"><h2>Command reference</h2><p>Search 312 examples across 14 categories. Press <kbd>/</kbd> to jump to search.</p>
 <section class="layout" aria-label="Command browser">
 <aside class="sidebar"><p class="sidebar-label">Categories</p><nav id="categories" class="category-nav" aria-label="Command categories"></nav><div class="sidebar-note"><p><code>--existing</code> reads saved rig state, not edited YAML.</p><p>Restarting the daemon does not restart surviving agents.</p><p><code>send</code> delivers input. <code>queue</code> records work.</p></div></aside>
 <div class="command-pane"><div class="toolbar"><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search commands…" aria-label="Search commands"><button id="clear" class="clear" aria-label="Clear search" hidden>×</button><kbd aria-label="Press slash to search">/</kbd></div><div class="filters" role="group" aria-label="Operation type"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="read" aria-pressed="false">Read / plan</button><button class="filter" data-filter="change" aria-pressed="false">Change</button><button class="filter" data-filter="stop" aria-pressed="false">Stop</button><button class="filter" data-filter="delete" aria-pressed="false">Delete</button><button class="filter" data-filter="seat" aria-pressed="false">Agent terminal</button><span class="results" id="results" aria-live="polite"></span></div></div><div id="command-list" tabindex="0" role="region" aria-label="Scrollable command examples"></div><noscript><p class="noscript">Enable JavaScript to view and search the command reference.</p></noscript></div>
@@ -238,7 +238,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
 <p class="video-link">Based on <a href="https://www.youtube.com/watch?v=CYRJDTcTKhQ" target="_blank" rel="noopener">Mike Schwarz’s OpenRig video</a>. Explore the <a href="https://openrig.dev/rigs/workshop" target="_blank" rel="noopener">Workshop team and its install choices</a>.</p>
 </section>
 </div>
-<section class="sources" id="sources"><div class="wrap source-grid"><div><h2>Version & sources</h2><p>Targets OpenRig <strong>0.8.5 / e27e294</strong>. Updated from upstream release notes. Use <code>rig &lt;command&gt; --help</code> for your installed version. Provider integrations were not run.</p><p>Replace variables with values from CLI output: <code>$RIG_ID</code> is a rig ID; <code>$SEAT_ID</code> is a logical seat ID such as dev.owner; <code>$QITEM_ID</code> and <code>$SNAPSHOT_ID</code> identify saved records. Set <code>$BUNDLE_SOURCE</code> to a real bundle path or GitHub folder URL and <code>$ACCOUNT_REF</code> from provider status. Choose rig and seat names that match your team; model availability depends on the harness and account.</p></div><div class="source-links"><a href="https://www.youtube.com/watch?v=CYRJDTcTKhQ" target="_blank" rel="noopener">Video: teams &amp; context</a><a href="https://openrig.dev/rigs/workshop" target="_blank" rel="noopener">Workshop listing</a><a href="https://github.com/mvschwarz/openrig/releases/tag/v0.8.5" target="_blank" rel="noopener">0.8.5 release notes</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/as-built/cli-reference.md" target="_blank" rel="noopener">CLI reference</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/quickstart.md" target="_blank" rel="noopener">Human quickstart</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/getting-started.md" target="_blank" rel="noopener">Getting started</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/rig-spec.md" target="_blank" rel="noopener">RigSpec</a><a href="https://github.com/mvschwarz/openrig/tree/v0.8.5/packages/cli/src/commands" target="_blank" rel="noopener">CLI source</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/agent-spec.md" target="_blank" rel="noopener">AgentSpec</a><a href="https://learn.chatgpt.com/docs/auth" target="_blank" rel="noopener">Codex authentication</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/instance-layout.md" target="_blank" rel="noopener">Instance layout</a></div></div></section>
+<section class="sources" id="sources"><div class="wrap source-grid"><div><h2>Version & sources</h2><p>Targets OpenRig <strong>0.8.5 / e27e294</strong>. Checked 305 rig examples against the tagged CLI definitions. Seven shell examples use companion tools. Use <code>rig &lt;command&gt; --help</code> for your installed version. Provider integrations were not run.</p><p>Replace variables with values from CLI output: <code>$RIG_ID</code> is a rig ID; <code>$SEAT_ID</code> is a logical seat ID such as dev.owner; <code>$QITEM_ID</code> and <code>$SNAPSHOT_ID</code> identify saved records. Set <code>$BUNDLE_SOURCE</code> to a real bundle path or GitHub folder URL and <code>$ACCOUNT_REF</code> from provider status. Choose rig and seat names that match your team; model availability depends on the harness and account.</p></div><div class="source-links"><a href="https://www.youtube.com/watch?v=CYRJDTcTKhQ" target="_blank" rel="noopener">Video: teams &amp; context</a><a href="https://openrig.dev/rigs/workshop" target="_blank" rel="noopener">Workshop listing</a><a href="https://github.com/mvschwarz/openrig/releases/tag/v0.8.5" target="_blank" rel="noopener">0.8.5 release notes</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/as-built/cli-reference.md" target="_blank" rel="noopener">CLI reference</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/quickstart.md" target="_blank" rel="noopener">Human quickstart</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/getting-started.md" target="_blank" rel="noopener">Getting started</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/rig-spec.md" target="_blank" rel="noopener">RigSpec</a><a href="https://github.com/mvschwarz/openrig/tree/v0.8.5/packages/cli/src/commands" target="_blank" rel="noopener">CLI source</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/agent-spec.md" target="_blank" rel="noopener">AgentSpec</a><a href="https://learn.chatgpt.com/docs/auth" target="_blank" rel="noopener">Codex authentication</a><a href="https://github.com/mvschwarz/openrig/blob/v0.8.5/docs/reference/instance-layout.md" target="_blank" rel="noopener">Instance layout</a></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><span>OpenRig Cheatsheet · Unofficial reference</span><span>Source checked December 28, 2026 · Works offline</span></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -339,7 +339,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "This reference targets OpenRig 0.8.5 · e27e294.",
       "type": "read",
       "scope": "operator",
-      "src": "setup"
+      "src": "setup",
+      "sourceURL": "https://github.com/mvschwarz/openrig/blob/v0.8.5/packages/cli/src/program-root.ts"
     },
     {
       "cat": "start",
@@ -349,7 +350,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "Your installed CLI is the source of truth for other versions.",
       "type": "read",
       "scope": "operator",
-      "src": "setup"
+      "src": "setup",
+      "sourceURL": "https://github.com/mvschwarz/openrig/blob/v0.8.5/packages/cli/src/program-root.ts"
     },
     {
       "cat": "start",
@@ -419,7 +421,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "For a fresh install use Node.js 22.14+ on the 22.x line or Node 24 and, on Linux, glibc 2.34 or newer. For an existing installation use the Upgrade workflow first.",
       "type": "change",
       "scope": "operator",
-      "src": "release"
+      "src": "release",
+      "companion": true
     },
     {
       "cat": "start",
@@ -460,7 +463,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "type": "change",
       "scope": "operator",
       "src": "external",
-      "sourceURL": "https://github.com/mvschwarz/openrig/blob/v0.8.5/skills/rigs/SKILL.md"
+      "sourceURL": "https://github.com/mvschwarz/openrig/blob/v0.8.5/README.md#install-and-first-run",
+      "companion": true
     },
     {
       "cat": "daemon",
@@ -487,7 +491,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Wait for the kernel",
       "cmd": "rig daemon start --wait-for-kernel",
       "desc": "Wait for kernel readiness after the daemon binds.",
-      "note": "Default timeout: 60 seconds. Daemon health and agent readiness are separate signals.",
+      "note": "Waits up to 60 seconds for the kernel by default. Check individual agents with rig ps --nodes --rig kernel.",
       "type": "change",
       "scope": "operator",
       "src": "daemon"
@@ -517,7 +521,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Stop the daemon",
       "cmd": "rig daemon stop",
       "desc": "Shut down the OpenRig server process.",
-      "note": "A daemon restart does not replace Codex processes that survive in tmux.",
+      "note": "Leaves running agent sessions in place. If a service manager owns the daemon, use its stop procedure.",
       "type": "stop",
       "scope": "operator",
       "src": "daemon"
@@ -547,7 +551,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Restore rigs that were last running",
       "cmd": "rig start --last --json",
       "desc": "Restore the previously running rig set without selection prompts.",
-      "note": "Leaves rigs stopped deliberately with rig down or rig seat stop down. Use rig start --rigs with the rig name to select one explicitly. Inspect per-rig results and native prompts.",
+      "note": "Restores teams that were running. Deliberately stopped rigs stay down. To select a saved team explicitly, use rig start --rigs with its name.",
       "type": "change",
       "scope": "operator",
       "src": "start"
@@ -577,7 +581,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Try the starter team",
       "cmd": "rig up {{spec}} --cwd .",
       "desc": "Launch the team defined in a spec file.",
-      "note": "Launch writes managed guidance, skills and runtime files in the working folder. To apply edited YAML, stop the old rig and inspect the new plan; --existing reads saved state instead.",
+      "note": "Launch from the edited file to apply YAML changes. Check for an existing team first. Launch can update managed instructions in the repository and provider configuration in user homes.",
       "type": "change",
       "scope": "operator",
       "src": "up"
@@ -585,9 +589,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "teams",
       "title": "List rigs",
-      "cmd": "rig ps -A",
-      "desc": "Show all rigs on this instance.",
-      "note": "",
+      "cmd": "rig ps",
+      "desc": "List non-archived rigs on the selected host.",
+      "note": "Use --include-archived for history. The -A flag requires --nodes. For machine-readable output, use rig ps --json.",
       "type": "read",
       "scope": "operator",
       "src": "ps"
@@ -607,7 +611,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Read full seat details",
       "cmd": "rig ps --nodes --rig {{rig}} --full --json",
       "desc": "Return expanded seat state as JSON.",
-      "note": "",
+      "note": "Full output can include resume tokens. Keep it private. ",
       "type": "read",
       "scope": "operator",
       "src": "ps"
@@ -627,7 +631,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Stop the team (automatic snapshot)",
       "cmd": "rig down {{rig}}",
       "desc": "Capture recovery state, then stop the team's live sessions.",
-      "note": "For upgrades use rig daemon stop. Teardown skips shared folders and preserves edited OpenRig blocks. An auto-pre-down snapshot is attempted even without --snapshot; the flag is redundant. Metadata-refresh failure no longer prevents snapshot capture. Snapshot failure is warned and teardown still proceeds. An already stopped rig gets no new snapshot. This is not a Git backup. When stopping the rig you are inside, confirm interactively or pass --yes explicitly; without a terminal it stops nothing.",
+      "note": "Save work first. OpenRig attempts a snapshot and can continue teardown if that fails. Attached sessions may be released instead of stopped. Edited instruction blocks and folders shared with other rigs are preserved. For upgrades use rig daemon stop.",
       "type": "stop",
       "scope": "operator",
       "src": "down",
@@ -668,7 +672,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Assign a bounded task",
       "cmd": "rig send {{owner}} 'From the project owner. Register this task and report its ID. Add a summary view using existing architecture and UI patterns. Read AGENTS.md first. Plan the change, coordinate implementation and request independent review.'",
       "desc": "Tell the lead the desired outcome; ask it to register and coordinate the work.",
-      "note": "Use one lead as your entry point. Include scope, acceptance and the review needed. Follow the task ID and reviewed artifact after the message; delivery alone does not establish completion. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "Check for drafts first. Ordinary delivery can submit text already in the input box. Use one lead as your entry point. Include scope, acceptance and the review needed. Follow the task ID and reviewed artifact after the message; delivery alone does not establish completion. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -678,7 +682,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Clarify current work",
       "cmd": "rig send {{seat}} 'From the project owner. Clarification for the current task: use existing architecture and update the acceptance criteria. Continue under the same task ID.'",
       "desc": "Update the existing owner without creating a parallel assignment.",
-      "note": "Cite the current qitem ID when known. Change acceptance criteria under that task so the lead and reviewers share the same target. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "Check for drafts first. Ordinary delivery can submit text already in the input box. Cite the current qitem ID when known. Change acceptance criteria under that task so the lead and reviewers share the same target. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -686,9 +690,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "tasks",
       "title": "Send to selected seats",
-      "cmd": "rig send --to {{backend}},{{frontend}} 'From the project owner. Agree on the API contract for the summary view and send the result to the owner.'",
+      "cmd": "rig send --to dev-build@{{rig}},dev-review@{{rig}} 'From the project owner. Agree on the API contract for the summary view and send the result to the owner.'",
       "desc": "Send one message to an explicit recipient list.",
-      "note": " Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "This targets both starter seats. For another team replace both addresses with ones from rig ps --nodes. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -698,7 +702,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Send to the whole team",
       "cmd": "rig send --rig {{rig}} 'From the project owner. Record current task status and blockers before the scheduled pause.'",
       "desc": "Fan out a message to every seat in the rig.",
-      "note": "Delivery results are reported per recipient. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "Check for drafts first. Ordinary delivery can submit text already in the input box. Delivery results are reported per recipient. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -866,9 +870,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "queue",
       "title": "Hand off for review",
-      "cmd": "rig queue handoff \"$QITEM_ID\" --to {{checker}} --summary 'Review summary view' --note 'Implementation ready for independent review.'",
-      "desc": "Record the handoff and create work for the checker; its wake follows.",
-      "note": "This returns after persistence, before the wake outcome. --verify waits for a bounded receipt. A handoff is not acceptance; the reviewer records a separate verdict.",
+      "cmd": "rig queue handoff \"$QITEM_ID\" --to dev-review@{{rig}} --summary 'Review summary view' --note 'Implementation ready for independent review.'",
+      "desc": "Pass the held task to the starter reviewer and create a linked successor.",
+      "note": "Run from the seat holding the task. For another team, substitute its reviewer. This returns after persistence, before the wake outcome. --verify waits for a bounded receipt. A handoff is not acceptance; the reviewer records a separate verdict.",
       "type": "change",
       "scope": "seat",
       "src": "queue"
@@ -915,13 +919,15 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     },
     {
       "cat": "inspect",
-      "title": "Attach to a terminal",
+      "title": "Attach through the default tmux socket",
       "cmd": "env -u TMUX tmux attach -t {{seat}}",
-      "desc": "Open an existing agent terminal.",
+      "desc": "Attach interactively when the session is on the default server.",
       "note": "This example uses the default socket. For a custom tmux server, copy OpenRig's printed attach command including -L or -S; from inside tmux prefix it with env -u TMUX. Detach with Ctrl+B, then D.",
       "type": "read",
       "scope": "operator",
-      "src": "capture"
+      "src": "capture",
+      "sourceURL": "https://man.openbsd.org/tmux.1",
+      "companion": true
     },
     {
       "cat": "inspect",
@@ -988,7 +994,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Join the shared TUI",
       "cmd": "rig tui --shared",
       "desc": "Attach to the existing kernel human terminal.",
-      "note": "Known issue: --shared uses the default tmux server. With a custom socket, use rig tui instead. This attaches a dashboard, not the operator conversation.",
+      "note": "Dashboard only. Open saved:kernel for the operator conversation. Detach from tmux with Ctrl-b then d.",
       "type": "read",
       "scope": "operator",
       "src": "tui"
@@ -1008,7 +1014,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Open cmux terminals",
       "cmd": "rig terminal open {{rig}} --provider cmux",
       "desc": "Open team terminals as tiles in cmux.",
-      "note": "Explicit --provider cmux targets an existing provider workspace. Without --provider, terminal open opens a desktop window using Herdr or plain tmux fallback, not cmux.",
+      "note": "Requires a running cmux workspace. Check rig terminal status before choosing a provider.",
       "type": "change",
       "scope": "operator",
       "src": "terminal"
@@ -1035,10 +1041,10 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     },
     {
       "cat": "inspect",
-      "title": "Open team terminals in a new window",
+      "title": "Open the team terminal view",
       "cmd": "rig terminal open {{rig}}",
-      "desc": "Open the rig view in a desktop terminal window.",
-      "note": "Without --provider, uses Herdr or plain tmux fallback. In a headless environment, read the exact attach commands it prints.",
+      "desc": "Show interactive tiles for the team.",
+      "note": "Inside Herdr App this can reuse its window. Use --window to request a desktop window explicitly. Over SSH, follow the printed attachment instructions.",
       "type": "change",
       "scope": "operator",
       "src": "terminal"
@@ -1068,7 +1074,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Use the previous capture window",
       "cmd": "rig capture {{seat}} --lines 100 --history-plus-pane",
       "desc": "Capture 100 history lines plus the visible pane.",
-      "note": "Compatibility option for the pre-0.6.11 meaning of --lines. It also keeps the old JSON shape without requestedLines and omittedLines.",
+      "note": "Adds the visible pane to the requested history. Omit the flag for an exact total line limit.",
       "type": "read",
       "scope": "operator",
       "src": "capture"
@@ -1128,7 +1134,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Show a saved rig spec",
       "cmd": "rig spec show \"$RIG_ID\"",
       "desc": "Print a spec that recreates the saved rig.",
-      "note": "Set RIG_ID from rig ps -A --json.",
+      "note": "Set RIG_ID from rig ps --json. Use the actual ID for spec show.",
       "type": "read",
       "scope": "operator",
       "src": "rig"
@@ -1138,7 +1144,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Export a rig spec",
       "cmd": "rig export \"$RIG_ID\" --output ./openrig/exported-rig.yaml",
       "desc": "Write the reconstructed team YAML to a file.",
-      "note": "Choose the destination path deliberately.",
+      "note": "Accepts a unique name or ID. Choose an output path that will not overwrite a spec you need.",
       "type": "change",
       "scope": "operator",
       "src": "export"
@@ -1198,16 +1204,16 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Plan a bundle installation",
       "cmd": "rig bundle install \"$BUNDLE_SOURCE\" --target ./openrig/installed --cwd . --plan",
       "desc": "Preview target changes and compatibility without launching the team.",
-      "note": "--target is the installation folder; --cwd is the agents’ working repository. If selecting a declared --preset, use the same preset for inspection, planning and installation.",
+      "note": "Preflight records a bootstrap run and can probe tools. It does not launch agents. Keep the same preset, target directory and working directory when installing.",
       "type": "read",
       "scope": "operator",
       "src": "bundle"
     },
     {
       "cat": "yaml",
-      "title": "Install a reviewed bundle",
+      "title": "Install and launch a reviewed bundle",
       "cmd": "rig bundle install \"$BUNDLE_SOURCE\" --target ./openrig/installed --cwd .",
-      "desc": "Install the declared team resources and bootstrap its agents.",
+      "desc": "Install team files under the target and launch the agents in the working directory.",
       "note": "Review inspect and --plan first. Keep the printed source commit and package digest. If the response is lost, check ps and bundle history before retrying; installation may have completed.",
       "type": "change",
       "scope": "operator",
@@ -1258,7 +1264,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Set a seat's model",
       "cmd": "rig seat set-model {{seat}} --model {{model}} --reason 'Model selection for future launches' --operator project-owner",
       "desc": "Persist an audited model selection.",
-      "note": "Applies to subsequent managed launch/resume. It changes neither the active process nor your source YAML.",
+      "note": "Choose a model supported by the target runtime. The example uses a Claude model for the starter builder. Record the change in YAML too. It takes effect on a future managed launch.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -1318,7 +1324,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Select the floor explicitly",
       "cmd": "rig seat set-permissions {{seat}} --mode floor --operator project-owner --reason 'Explicit future-launch permissions'",
       "desc": "Record a floor selection for future managed launches.",
-      "note": "New Claude teams default to Auto when you omit policy, mode and rules. Does not relaunch an active process. Since 0.6.6, eligible team/kernel seats otherwise get different defaults. Keep your source YAML in sync with your intended policy.",
+      "note": "Selects the native permission floor for a future launch. Use --mode inherit to remove the override. Check the effective policy before launching.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -1356,9 +1362,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Take a snapshot",
-      "cmd": "rig snapshot \"$RIG_ID\"",
+      "cmd": "rig snapshot {{rig}}",
       "desc": "Save a snapshot of a rig.",
-      "note": "Use the actual rig ID from rig ps.",
+      "note": "Accepts a unique name or ID. A snapshot preserves recovery state. Back up project files separately.",
       "type": "change",
       "scope": "operator",
       "src": "snapshot"
@@ -1366,9 +1372,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "List snapshots",
-      "cmd": "rig snapshot list \"$RIG_ID\"",
+      "cmd": "rig snapshot list {{rig}}",
       "desc": "Read snapshots saved for a rig.",
-      "note": "This command expects a rig ID, not a name.",
+      "note": "Use a unique rig name or an ID. If a name matches multiple histories, specify the ID.",
       "type": "read",
       "scope": "operator",
       "src": "snapshot"
@@ -1428,7 +1434,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Start fresh with a recap",
       "cmd": "rig seat launch {{seat}} --fresh --recap --reason 'Start a new conversation with context' --operator project-owner",
       "desc": "Give a new conversation the last exchanges from the earlier seat record.",
-      "note": "Use a stopped seat. Preview with --plan. The recap points to the earlier record and does not resume the old conversation. Save active work before considering --stop.",
+      "note": "Preview with --plan. Requires a stopped seat with saved startup context. If OpenRig cannot read the earlier record, the new session can start without a recap.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -1448,7 +1454,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Fresh-prime a selected restore seat",
       "cmd": "rig up {{rig}} --existing --fresh \"$SEAT_ID\"",
       "desc": "Explicitly recover a selected seat with fresh priming instead of native resume.",
-      "note": "SEAT_ID is a logical ID such as dev.owner, from node details or YAML. Fresh priming starts a new native conversation with durable tasks, files and configured context.",
+      "note": "Use a logical ID such as dev.build from the saved team. This starts a new conversation and leaves unlisted seats on their normal restore policy.",
       "type": "change",
       "scope": "operator",
       "src": "up"
@@ -1466,7 +1472,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Plan one seat's managed launch",
-      "cmd": "rig launch \"$RIG_ID\" \"$SEAT_ID\" --plan --json",
+      "cmd": "rig launch {{rig}} \"$SEAT_ID\" --plan --json",
       "desc": "Inspect the snapshot and per-seat selection without starting an agent.",
       "note": "A rig name or ID is accepted; ambiguous names refuse. Use a logical seat ID from CLI output. The plan starts no agent.",
       "type": "read",
@@ -1476,7 +1482,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Launch one selected seat",
-      "cmd": "rig launch \"$RIG_ID\" \"$SEAT_ID\" --json",
+      "cmd": "rig launch {{rig}} \"$SEAT_ID\" --json",
       "desc": "Launch a managed seat from its retained restore state.",
       "note": "A rig name or ID is accepted. A timeout is not rollback: inspect rig ps before retrying. awaiting-decision / exit 1 can mean an earlier resume token exists without a running snapshot occupant; inspect the recovery command.",
       "type": "change",
@@ -1496,9 +1502,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Plan a Codex restart",
-      "cmd": "rig seat restart {{seat}} --keep-conversation --plan --json",
+      "cmd": "rig seat restart {{codexSeat}} --keep-conversation --plan --json",
       "desc": "Check an in-place restart on the same conversation.",
-      "note": "Requires a managed Codex seat in a single pane, verified conversation and unchanged running settings. Review activity and child processes. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
+      "note": "For the stock starter, select dev-review for Codex. Requires a managed Codex seat in a single pane, verified conversation and unchanged running settings. Review activity and child processes. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
       "type": "read",
       "scope": "operator",
       "src": "seat"
@@ -1506,9 +1512,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Restart Codex on the same conversation",
-      "cmd": "rig seat restart {{seat}} --keep-conversation --reason 'Restart after account update' --json",
+      "cmd": "rig seat restart {{codexSeat}} --keep-conversation --reason 'Restart after account update' --json",
       "desc": "Restart one Codex seat in its existing pane.",
-      "note": "Run after reviewing --plan. Reads the account already held by the Codex home; it does not switch accounts. restarted_account_unverified still needs account verification. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
+      "note": "For the stock starter, select dev-review for Codex. Run after reviewing --plan. Reads the account already held by the Codex home; it does not switch accounts. restarted_account_unverified still needs account verification. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
       "type": "stop",
       "scope": "operator",
       "src": "seat"
@@ -1516,9 +1522,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "recover",
       "title": "Verify a restarted Codex seat",
-      "cmd": "rig seat restart {{seat}} --keep-conversation --verify --expect-account \"$ACCOUNT_LABEL\" --json",
+      "cmd": "rig seat restart {{codexSeat}} --keep-conversation --verify --expect-account \"$ACCOUNT_LABEL\" --json",
       "desc": "Check the resumed conversation and expected account.",
-      "note": "Run after a completed tool turn. Set ACCOUNT_LABEL to the expected Codex /status Account line, not a provider account ref. Only verified turn and account evidence produce moved. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
+      "note": "For the stock starter, select dev-review for Codex. Run after a completed tool turn. Set ACCOUNT_LABEL to the expected Codex /status Account line, not a provider account ref. Only verified turn and account evidence produce moved. OpenRig checks the running Codex home and preserves writable roots with spaces on this restart path. An unproven resume can follow an actual pane restart: inspect lastRestart, the pane and native /status before retrying.",
       "type": "read",
       "scope": "operator",
       "src": "seat"
@@ -1561,7 +1567,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "This is an rg shell command, not an OpenRig verb.",
       "type": "read",
       "scope": "operator",
-      "src": "skill"
+      "src": "skill",
+      "sourceURL": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+      "companion": true
     },
     {
       "cat": "skills",
@@ -1618,7 +1626,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Deliver a context pack",
       "cmd": "rig send {{seat}} --context \"$CONTEXT_REF\"",
       "desc": "Send the selected library content to an existing seat.",
-      "note": "Choose CONTEXT_REF from context list/show. context get only prints to your shell; send --context delivers to the target. Delivery still does not establish understanding. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "Check for drafts first. Ordinary delivery can submit text already in the input box. Choose CONTEXT_REF from context list/show. context get only prints to your shell; send --context delivers to the target. Delivery still does not establish understanding. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -1691,7 +1699,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "Set cli_auth_credentials_store = \"file\" at the top level of each config.toml.",
       "type": "change",
       "scope": "operator",
-      "src": "external"
+      "src": "external",
+      "sourceURL": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html",
+      "companion": true
     },
     {
       "cat": "accounts",
@@ -1701,7 +1711,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "Select the intended account and workspace in the browser.",
       "type": "change",
       "scope": "operator",
-      "src": "external"
+      "src": "external",
+      "sourceURL": "https://developers.openai.com/codex/auth/",
+      "companion": true
     },
     {
       "cat": "accounts",
@@ -1711,7 +1723,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "note": "Keep auth.json out of the repository; it contains access tokens.",
       "type": "change",
       "scope": "operator",
-      "src": "external"
+      "src": "external",
+      "sourceURL": "https://developers.openai.com/codex/auth/",
+      "companion": true
     },
     {
       "cat": "accounts",
@@ -1736,7 +1750,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "accounts",
       "title": "Target the personal instance",
-      "cmd": "OPENRIG_HOME=\"$HOME/.openrig-personal\" OPENRIG_URL=\"http://127.0.0.1:7434\" rig ps -A",
+      "cmd": "OPENRIG_HOME=\"$HOME/.openrig-personal\" OPENRIG_URL=\"http://127.0.0.1:7434\" rig ps",
       "desc": "Route a command to the selected daemon.",
       "note": "Reuse the same instance prefix for up, send and down.",
       "type": "read",
@@ -1808,7 +1822,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Inspect saved auth profiles",
       "cmd": "rig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"",
       "desc": "List named Codex authentication snapshots.",
-      "note": "Set CODEX_ACCOUNT_HOME to the absolute home shown by seat status. A saved profile name is not a provider account reference; listing profiles does not verify sign-in.",
+      "note": "For the stock starter, select dev-review for Codex. Set CODEX_ACCOUNT_HOME to the absolute home shown by seat status. A saved profile name is not a provider account reference; listing profiles does not verify sign-in.",
       "type": "read",
       "scope": "operator",
       "src": "auth"
@@ -1816,9 +1830,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "accounts",
       "title": "Precheck an account switch",
-      "cmd": "rig provider precheck --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json",
+      "cmd": "rig provider precheck --seat {{codexSeat}} --to-account \"$ACCOUNT_NAME\" --json",
       "desc": "Preview a Codex login switch without stopping anything.",
-      "note": "Linux and macOS for Codex. Set ACCOUNT_NAME from rig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"; the profile must be saved in the home this seat uses. UNSAFE exits 1.",
+      "note": "For the stock starter, select dev-review for Codex. Linux and macOS for Codex. Set ACCOUNT_NAME from rig auth list --runtime codex --codex-home \"$CODEX_ACCOUNT_HOME\"; the profile must be saved in the home this seat uses. UNSAFE exits 1.",
       "type": "read",
       "scope": "operator",
       "src": "provider"
@@ -1826,9 +1840,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "accounts",
       "title": "Switch a Codex seat's account",
-      "cmd": "rig provider switch --seat {{seat}} --to-account \"$ACCOUNT_NAME\" --json",
+      "cmd": "rig provider switch --seat {{codexSeat}} --to-account \"$ACCOUNT_NAME\" --json",
       "desc": "Activate a saved login in the seat's Codex home and restart the same conversation.",
-      "note": "Linux and macOS. Precheck first. The old login is saved as before-switch-<time>. Other seats sharing the home need the printed keep-conversation restart after token refresh. Verify account after a completed tool turn. An unknown result is not a reason to repeat the switch; inspect its restart plan.",
+      "note": "For the stock starter, select dev-review for Codex. Linux and macOS. Precheck first. The old login is saved as before-switch-<time>. Other seats sharing the home need the printed keep-conversation restart after token refresh. Verify account after a completed tool turn. An unknown result is not a reason to repeat the switch; inspect its restart plan.",
       "type": "change",
       "scope": "operator",
       "src": "provider"
@@ -1846,9 +1860,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "accounts",
       "title": "Refresh Codex usage windows",
-      "cmd": "rig provider status --refresh --json",
+      "cmd": "rig provider status --refresh --provider codex --json",
       "desc": "Read the Codex login’s usage windows once.",
-      "note": "Requires provider.usage_windows enabled; otherwise exits 1. May take up to 35 seconds. Inspect freshness and account identity in the result. Seat home and its source are shown; ordinary live usage refresh still reads the daemon's logins.",
+      "note": "Enable provider.usage_windows first. Without --provider, refresh also checks Claude identity. Verify the observation time and account home.",
       "type": "read",
       "scope": "operator",
       "src": "provider"
@@ -1950,7 +1964,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "desc": "Read your own live rig, pod, role and session identity.",
       "note": "Run inside a managed agent session. In an observer shell, use whoami --session with a known address. Project instructions and old summaries can describe an earlier occupant.",
       "type": "read",
-      "scope": "operator",
+      "scope": "seat",
       "src": "whoami"
     },
     {
@@ -2086,9 +2100,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "cleanup",
       "title": "Archive a stopped rig",
-      "cmd": "rig archive \"$RIG_ID\"",
+      "cmd": "rig archive {{rig}}",
       "desc": "Hide a rig from ordinary lists while retaining its record.",
-      "note": "Stop the rig first. This command expects an ID.",
+      "note": "Stop the team first. A unique name or an ID works. Archiving retains topology and snapshots.",
       "type": "change",
       "scope": "operator",
       "src": "archive"
@@ -2096,7 +2110,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "cleanup",
       "title": "Include archived rigs",
-      "cmd": "rig ps -A --include-archived",
+      "cmd": "rig ps --include-archived",
       "desc": "List archived rigs alongside active records.",
       "note": "",
       "type": "read",
@@ -2106,19 +2120,19 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "cleanup",
       "title": "Unarchive a rig",
-      "cmd": "rig unarchive \"$RIG_ID\"",
+      "cmd": "rig unarchive {{rig}}",
       "desc": "Restore an archived rig's visibility.",
-      "note": "This does not start agents.",
+      "note": "Accepts an archived name or ID. Unarchiving makes the rig visible without starting seats.",
       "type": "change",
       "scope": "operator",
       "src": "unarchive"
     },
     {
       "cat": "cleanup",
-      "title": "Remove a legacy first-project rig",
-      "cmd": "rig down first-project --delete",
-      "desc": "Stop first-project and delete its rig record.",
-      "note": "Use only for an existing legacy rig you intend to retire. New first-project launches resolve to starter; existing records keep their own names.",
+      "title": "Delete a rig record",
+      "cmd": "rig down \"${RIG_ID:?Set RIG_ID first}\" --delete",
+      "desc": "Stop the selected rig and delete its saved record.",
+      "note": "Use rig ps --json to verify the exact ID before deleting. Choose archive when you need reversible cleanup.",
       "type": "delete",
       "scope": "operator",
       "src": "down"
@@ -2178,7 +2192,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Protect only a nonempty or unreadable draft",
       "cmd": "rig seat set-typing-guard {{seat}} --mode draft-aware --reason 'Preserve manual input'",
       "desc": "Allow an empty prompt while holding drafts or unreadable input.",
-      "note": "Guard defaults off. Wait for pending=false. A hold returns its reason and message ID with no automatic retry. Changing mode never flushes held messages.",
+      "note": "Hold input if a draft is present or the composer cannot be read. Wait for pending=false. Check the retained message ID before retrying.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2188,7 +2202,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Allow new automatic input",
       "cmd": "rig seat set-typing-guard {{seat}} --mode off --reason 'Manual typing finished'",
       "desc": "Turn off hold or draft-aware protection.",
-      "note": "Check pending=false before relying on the change. Existing held messages are not sent.",
+      "note": "Off allows new sends, which can submit a draft. It does not replay held messages. Inspect the seat before changing this setting.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2418,7 +2432,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Allow OpenRig notices and urgent input",
       "cmd": "rig seat set-typing-guard {{seat}} --mode openrig-urgent --reason 'Allow notices and urgent work'",
       "desc": "Hold ordinary peer input while allowing OpenRig notices and urgent messages.",
-      "note": "Allowed input still cannot overwrite a draft. Wait for pending=false. Held messages never replay; lifecycle work is refused in this mode.",
+      "note": "A draft delays eligible input until the composer clears. Inspect held messages before resending. This mode also restricts lifecycle actions.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2428,7 +2442,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Allow urgent input only",
       "cmd": "rig seat set-typing-guard {{seat}} --mode urgent-only --reason 'Focus on current work'",
       "desc": "Only urgent sends and urgent or critical queue wakes may type.",
-      "note": "Does not overwrite drafts. Held messages stay readable and never replay.",
+      "note": "A draft delays eligible input until the composer clears. Inspect held messages before resending. This mode also restricts lifecycle actions.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2448,7 +2462,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Send an urgent message",
       "cmd": "rig send {{seat}} --urgent 'From the project owner. Check the failed deployment now.'",
       "desc": "Mark deliberate input urgent, with attribution.",
-      "note": "Urgency does not bypass a draft or the hold guard. Mid-turn Codex input can redirect current work; use --wait-for-idle for separate work. During runtime switching, retained input needs resending after cutover.",
+      "note": "Respects hold and protected drafts. With ordinary delivery settings a send can submit a draft or redirect a busy Codex turn. Use --wait-for-idle for separate work.",
       "type": "change",
       "scope": "operator",
       "src": "send"
@@ -2558,7 +2572,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Limit Slack to urgent asks",
       "cmd": "rig gateway human set \"$HUMAN_ID\" slack-subscription urgent-only --actor project-owner",
       "desc": "Keep ordinary asks in the TUI Feed and send alerted asks to Slack.",
-      "note": "Every ask goes to Slack by default. urgent-only selects asks marked --alert; unset removes the subscription choice. 0.7.0 cannot read person files holding this field.",
+      "note": "urgent-only selects asks marked --alert. Use unset to remove the preference.",
       "type": "change",
       "scope": "operator",
       "src": "gateway"
@@ -2618,7 +2632,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Read subscription move reports",
       "cmd": "rig provider moves --seat {{seat}} --json",
       "desc": "Read recorded move outcomes; this switches no account.",
-      "note": "Removed in 0.7.0, restored in 0.7.1 as reports rather than switching controls.",
+      "note": "Reads previous move outcomes. Check the live login separately.",
       "type": "read",
       "scope": "operator",
       "src": "provider"
@@ -2655,20 +2669,20 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     },
     {
       "cat": "accounts",
-      "title": "Refresh Claude token usage",
+      "title": "Probe a Claude token with one model turn",
       "cmd": "rig provider status --refresh --provider claude --claude-token-file \"$CLAUDE_TOKEN_FILE\" --credential-label \"$ACCOUNT_LABEL\"",
       "desc": "Read subscription-token usage on request.",
       "note": "Consumes one model turn per refresh. The label is not a confirmed account identity; automatic token usage reading is unavailable.",
-      "type": "read",
+      "type": "change",
       "scope": "operator",
       "src": "provider"
     },
     {
       "cat": "models",
       "title": "Preview a runtime switch",
-      "cmd": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --dry-run --json",
+      "cmd": "rig seat set-runtime {{seat}} --runtime codex --reason 'Continue on Codex' --dry-run --json",
       "desc": "Inspect target settings, cleared selections and handover costs.",
-      "note": "Live single-pane Codex/Claude seats only. New native conversation; source model, effort, Codex profile and permission choice are cleared. Team YAML is not rewritten.",
+      "note": "Choose a different target runtime from the current seat. Live single-pane switches support Codex, Claude Code, Pi, OMP and installed community harnesses. The dry run shows settings that would change.",
       "type": "read",
       "scope": "operator",
       "src": "seat"
@@ -2676,9 +2690,9 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
     {
       "cat": "models",
       "title": "Switch a live seat runtime",
-      "cmd": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --json",
+      "cmd": "rig seat set-runtime {{seat}} --runtime codex --reason 'Continue on Codex' --json",
       "desc": "Start a successor and confirm its handover before retiring the old runtime.",
-      "note": "Use --runtime codex for the reverse direction. Optional --model, --effort, --codex-config-profile and --permission-mode select target settings. Keeps address, edges, queue rows and claims. Two processes run until cutover; native history is not converted.",
+      "note": "A successor must confirm before cutover. The address and claims survive. Conversation history stays with the old session. Check seat status and any pending permission request before resending held input.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2697,8 +2711,8 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "cat": "models",
       "title": "Set Claude tool rules for one seat",
       "cmd": "rig seat set-permissions {{seat}} --rules \"$CLAUDE_RULES_FILE\" --reason 'Seat tool rules' --json",
-      "desc": "Replace this seat's recorded allow/deny lists.",
-      "note": "New Claude teams default to Auto when you omit policy, mode and rules. JSON: {\"allow\":[\"Read(*)\"],\"deny\":[\"Bash(git push:*)\"]}. Choose exactly one of --mode or --rules. Applies next managed launch/resume; use empty lists to clear rules. No project settings are written. Allows do not narrow inherited grants; denies are not guaranteed in full_bypass.",
+      "desc": "Replace a Claude seat’s recorded allow, ask and deny lists.",
+      "note": "Provide a JSON file such as {\"ask\":[\"Bash(git push:*)\"]}. Rules apply at the next managed launch or resume. Empty lists clear the seat rules. Use one selection per call. Check inherited permissions separately.",
       "type": "change",
       "scope": "operator",
       "src": "seat"
@@ -2728,7 +2742,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Open a Rex terminal view",
       "cmd": "rig terminal open {{rig}} --provider rex --window",
       "desc": "Open the team view in Rex.",
-      "note": "Close and reopen views created before 0.7.2. Rex on Linux and provider apps/SSH coverage remain limited; inspect OpenRig status if a tile fails.",
+      "note": "Check rig terminal status --provider rex first. Use --window to request a separate desktop view.",
       "type": "change",
       "scope": "operator",
       "src": "terminal"
@@ -2778,7 +2792,7 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "title": "Read Studio app state",
       "cmd": "rig studio drive \"$APP_ID\"",
       "desc": "Inspect the app state without changing the app.",
-      "note": "Set APP_ID to the id in Studio Apps. Omit the JSON body for a read-only query.",
+      "note": "Omit the body to read state. A JSON body sends an action that can change the visible app. Set APP_ID from Studio Apps.",
       "type": "read",
       "scope": "operator",
       "src": "studio"
@@ -2842,6 +2856,616 @@ table{border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:
       "type": "change",
       "scope": "operator",
       "src": "network"
+    },
+    {
+      "cat": "start",
+      "title": "Preview setup for the starter team",
+      "cmd": "rig setup --providers both --dry-run",
+      "desc": "Check the setup plan for both Claude Code and Codex.",
+      "note": "Check sign-ins and any tmux changes before applying setup.",
+      "type": "read",
+      "scope": "operator",
+      "src": "setup"
+    },
+    {
+      "cat": "start",
+      "title": "Collect setup diagnostics",
+      "cmd": "rig doctor --json",
+      "desc": "Get machine-readable installation checks.",
+      "note": "Look at individual provider results if you use only one runtime.",
+      "type": "read",
+      "scope": "operator",
+      "src": "doctor"
+    },
+    {
+      "cat": "start",
+      "title": "Open the installed troubleshooting guide",
+      "cmd": "rig context get help",
+      "desc": "Read the help that ships with the installed version.",
+      "note": "Requires a running daemon. For a stopped daemon use rig crash-cart.",
+      "type": "read",
+      "scope": "operator",
+      "src": "context"
+    },
+    {
+      "cat": "start",
+      "title": "Read local release notes",
+      "cmd": "rig context get reference/whats-new.md",
+      "desc": "Check upgrade requirements and behavior changes for your installed build.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "context"
+    },
+    {
+      "cat": "daemon",
+      "title": "Check instance readiness",
+      "cmd": "rig status --json",
+      "desc": "Inspect the daemon and kernel in a script.",
+      "note": "A listening daemon can still have agents waiting for sign-in.",
+      "type": "read",
+      "scope": "operator",
+      "src": "status"
+    },
+    {
+      "cat": "daemon",
+      "title": "Diagnose a stopped daemon",
+      "cmd": "rig crash-cart --json",
+      "desc": "Inspect local discovery information and recovery advice without starting anything.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "crash-cart"
+    },
+    {
+      "cat": "daemon",
+      "title": "Find the configured database",
+      "cmd": "rig config get db.path --show-source",
+      "desc": "Check which setting supplies the database path before a backup.",
+      "note": "An explicit --db at launch or a different service environment can override this shell’s settings.",
+      "type": "read",
+      "scope": "operator",
+      "src": "config"
+    },
+    {
+      "cat": "daemon",
+      "title": "Enable Studio",
+      "cmd": "rig config set ui.enabled true",
+      "desc": "Enable the web UI for the next daemon start.",
+      "note": "Keep access restricted to trusted users.",
+      "type": "change",
+      "scope": "operator",
+      "src": "config"
+    },
+    {
+      "cat": "teams",
+      "title": "Get rig IDs",
+      "cmd": "rig ps --json",
+      "desc": "Read the non-archived rig list as JSON for scripts and ID lookups.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "ps"
+    },
+    {
+      "cat": "teams",
+      "title": "Inspect one rig",
+      "cmd": "rig ps --rig {{rig}}",
+      "desc": "Show a single rig without listing individual nodes.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "ps"
+    },
+    {
+      "cat": "teams",
+      "title": "List seats across all rigs",
+      "cmd": "rig ps --nodes -A",
+      "desc": "Expand every non-archived rig on the selected host into seat rows.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "ps"
+    },
+    {
+      "cat": "teams",
+      "title": "Inspect one seat in the rig",
+      "cmd": "rig ps --nodes --rig {{rig}} --session {{seat}} --json",
+      "desc": "Filter node rows by the canonical session address.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "ps"
+    },
+    {
+      "cat": "teams",
+      "title": "Check fleet recovery",
+      "cmd": "rig ps --nodes -A --summary --json",
+      "desc": "Count running agents, missing sessions and uncertain restores across rigs.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "ps"
+    },
+    {
+      "cat": "teams",
+      "title": "Launch a single Codex agent",
+      "cmd": "rig create solo --runtime codex --cwd . --json",
+      "desc": "Create a new one-seat rig in the current folder without authoring YAML.",
+      "note": "Use an unused name and a running daemon. The new logical seat is main.lead.",
+      "type": "change",
+      "scope": "operator",
+      "src": "create"
+    },
+    {
+      "cat": "teams",
+      "title": "Add a seat to a running team",
+      "cmd": "rig grow {{rig}} helper --pod dev --runtime codex --cwd . --json",
+      "desc": "Launch a Codex helper in the existing dev pod.",
+      "note": "Check the pod and seat names first. A partial failure can leave a seat record. Inspect the result before retrying.",
+      "type": "change",
+      "scope": "operator",
+      "src": "grow"
+    },
+    {
+      "cat": "teams",
+      "title": "Preview removing a relationship",
+      "cmd": "rig edge remove {{rig}} \"$EDGE_ID\" --plan --json",
+      "desc": "Inspect the effect of deleting one edge before changing the team.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "edge"
+    },
+    {
+      "cat": "tasks",
+      "title": "Send a brief from a file",
+      "cmd": "rig send {{seat}} --text-file ./brief.md --wait-for-idle 30 --verify",
+      "desc": "Wait for an idle seat and check the delivery receipt.",
+      "note": "Review the file first. If delivery is unconfirmed inspect the terminal before retrying.",
+      "type": "change",
+      "scope": "operator",
+      "src": "send"
+    },
+    {
+      "cat": "queue",
+      "title": "Find tasks assigned to this seat",
+      "cmd": "rig queue list --owned --json",
+      "desc": "List active obligations for the current agent.",
+      "note": "Use --mine to also include work you created.",
+      "type": "read",
+      "scope": "seat",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Find blocked work",
+      "cmd": "rig queue list -A --state blocked --full --json",
+      "desc": "Inspect blockers across rigs and read the complete task records.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Follow a mission",
+      "cmd": "rig queue list -A --mission \"$MISSION_ID\" --json",
+      "desc": "Find active tasks with an exact mission tag.",
+      "note": "Add --slice to narrow the results or -a to include closed items.",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Follow a slice",
+      "cmd": "rig queue list -A --slice \"$SLICE_ID\" --json",
+      "desc": "List active work for one slice across rigs.",
+      "note": "Add --mission if different missions reuse the same slice name.",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Wait for new work",
+      "cmd": "rig queue wait --seat {{seat}} --timeout 60 --json",
+      "desc": "Wait up to a minute for a change addressed to the target seat.",
+      "note": "Reuse the returned cursor with --since on the next wait. This does not claim work.",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Inspect task evidence",
+      "cmd": "rig queue artifact \"$QITEM_ID\" --json",
+      "desc": "Read the referenced artifact through the daemon’s shared roots.",
+      "note": "For a relative reference specify --root with a configured shared root name.",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Reconstruct work after compaction",
+      "cmd": "rig queue whoami --session {{seat}} --held-work --workflow-packets --json",
+      "desc": "Read the seat’s queue position and current workflow guidance.",
+      "note": "When nothing is in progress, --held-work includes blocked and pending rows.",
+      "type": "read",
+      "scope": "operator",
+      "src": "queue"
+    },
+    {
+      "cat": "queue",
+      "title": "Wait on another live task",
+      "cmd": "rig queue block \"$QITEM_ID\" --on \"$BLOCKER_ID\" --continuation \"Resume review after the dependency closes\" --json",
+      "desc": "Park work on a live dependency and record how to continue.",
+      "note": "Use the ID of an open blocker that can wake the task. Check the resulting held state.",
+      "type": "change",
+      "scope": "seat",
+      "src": "queue"
+    },
+    {
+      "cat": "inspect",
+      "title": "Watch a terminal without typing",
+      "cmd": "rig terminal attach {{seat}} --read-only",
+      "desc": "Attach through the selected daemon’s tmux server in read-only mode.",
+      "note": "Use on the seat’s host. This also handles a non-default server.",
+      "type": "read",
+      "scope": "operator",
+      "src": "terminal"
+    },
+    {
+      "cat": "inspect",
+      "title": "List saved terminal views",
+      "cmd": "rig terminal views --json",
+      "desc": "Find a view to open with rig terminal open.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "terminal"
+    },
+    {
+      "cat": "inspect",
+      "title": "Follow a task in Herdr",
+      "cmd": "rig terminal open \"qitem:$QITEM_ID\" --provider herdr --follow",
+      "desc": "Keep the visible tiles aligned with the current task owners.",
+      "note": "Requires a running Herdr session on Linux or macOS with protocol 22. Use --no-follow to freeze the layout.",
+      "type": "change",
+      "scope": "operator",
+      "src": "terminal"
+    },
+    {
+      "cat": "inspect",
+      "title": "Explain a health finding",
+      "cmd": "rig health explain \"$FINDING_ID\" --json",
+      "desc": "Look up a specific finding from rig health --json.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "health"
+    },
+    {
+      "cat": "inspect",
+      "title": "Preview health diagnostics",
+      "cmd": "rig health diagnose --json",
+      "desc": "See which findings qualify for diagnosis without applying the plan.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "health"
+    },
+    {
+      "cat": "inspect",
+      "title": "Trace seat history",
+      "cmd": "rig seat history --rig {{rig}} --node-id \"$NODE_ID\" --json",
+      "desc": "Look up earlier sessions for a node in the specified rig.",
+      "note": "Use the node ID from full node output, not the terminal address.",
+      "type": "read",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "yaml",
+      "title": "Preview workspace setup",
+      "cmd": "rig config init-workspace --dry-run --json",
+      "desc": "List the workspace files that initialization would create.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "config-init-workspace"
+    },
+    {
+      "cat": "models",
+      "title": "Move reminders to the queue",
+      "cmd": "rig seat set-typing-guard {{seat}} --mode queue-only --reason \"Keep reminders out of the composer\"",
+      "desc": "Allow deliberate sends when the input is clear and keep automated notices out of the terminal.",
+      "note": "Check the queue yourself. A reminder recorded without a nudge will not wake the seat.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Allow only deliberate sends",
+      "cmd": "rig seat set-typing-guard {{seat}} --mode sends-only --reason \"Accept direct sends only\"",
+      "desc": "Hold OpenRig notices while allowing direct messages.",
+      "note": "Default for terminal members. Direct sends can still interrupt typing. Use queue-only for draft protection.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Set a Codex sandbox policy",
+      "cmd": "rig seat set-permissions {{codexSeat}} --codex-permissions \"$CODEX_RULES_FILE\" --reason \"Apply reviewed sandbox settings\" --json",
+      "desc": "Apply a reviewed permissions file to a Codex seat’s future launches.",
+      "note": "Select a Codex seat such as dev-review. Example JSON {\"sandbox\":\"read-only\",\"approval\":\"on-request\"}. This replaces a recorded mode.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Save a seat environment value",
+      "cmd": "rig seat set-env {{seat}} APP_ENV=development --reason \"Use development settings\" --json",
+      "desc": "Persist a non-secret setting for a future managed launch.",
+      "note": "Values may appear in snapshots and exports. Use --unset APP_ENV to remove this override.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Inspect Claude delivery hooks",
+      "cmd": "rig seat hook-bridge {{seat}} --json",
+      "desc": "Check the seat’s hook bridge before changing its delivery mode.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "recover",
+      "title": "Preview a saved team restore",
+      "cmd": "rig up {{rig}} --existing --plan",
+      "desc": "Inspect restore choices before bringing a stopped team back.",
+      "note": "Start the daemon first. Review any fresh starts and missing conversations.",
+      "type": "read",
+      "scope": "operator",
+      "src": "up"
+    },
+    {
+      "cat": "recover",
+      "title": "Preview a fresh seat with a recap",
+      "cmd": "rig seat launch {{seat}} --fresh --recap --plan --json",
+      "desc": "Check the prerequisites without replacing a conversation.",
+      "note": "A successful plan can still report blockers. Check its contents.",
+      "type": "read",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "skills",
+      "title": "Inspect a context manifest",
+      "cmd": "rig context show \"$CONTEXT_REF\" --json",
+      "desc": "Read pack metadata and file names before loading content.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "context"
+    },
+    {
+      "cat": "skills",
+      "title": "Preview assembled context",
+      "cmd": "rig context preview \"$CONTEXT_REF\" --json",
+      "desc": "Review the content before sending it to a seat.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "context"
+    },
+    {
+      "cat": "accounts",
+      "title": "Find the next runtime home",
+      "cmd": "rig seat runtime-home {{seat}} --json",
+      "desc": "Check which Claude Code or Codex home will be used at the next launch.",
+      "note": "The running process may still use its previous home.",
+      "type": "read",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "accounts",
+      "title": "List registered provider accounts",
+      "cmd": "rig provider account list --json",
+      "desc": "Find account labels known to this daemon before planning an assignment.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "provider"
+    },
+    {
+      "cat": "accounts",
+      "title": "Preview a rig-wide account move",
+      "cmd": "rig provider assign {{rig}} --provider codex --account \"$ACCOUNT_NAME\" --json",
+      "desc": "Check which Codex seats would move and which keep overrides.",
+      "note": "This is a plan. Review the digest and shared homes before any apply operation.",
+      "type": "read",
+      "scope": "operator",
+      "src": "provider"
+    },
+    {
+      "cat": "accounts",
+      "title": "Check a Claude login rollback",
+      "cmd": "rig provider precheck --seat {{seat}} --stored-login --json",
+      "desc": "Preview switching away from a dedicated Claude token file.",
+      "note": "Inspect the inherited environment before switching.",
+      "type": "read",
+      "scope": "operator",
+      "src": "provider"
+    },
+    {
+      "cat": "usage",
+      "title": "Check draft delivery behavior",
+      "cmd": "rig config get transport.draft_delivery --show-source",
+      "desc": "Find out how the instance handles a send when a draft is present.",
+      "note": "The default deliver behavior can submit combined input. Seat guards still apply.",
+      "type": "read",
+      "scope": "operator",
+      "src": "config"
+    },
+    {
+      "cat": "usage",
+      "title": "Refuse delivery over detected drafts",
+      "cmd": "rig config set transport.draft_delivery refuse",
+      "desc": "Protect detected drafts from ordinary sends across this instance.",
+      "note": "Unreadable layouts can escape detection. Use a seat guard for stronger protection.",
+      "type": "change",
+      "scope": "operator",
+      "src": "config"
+    },
+    {
+      "cat": "advanced",
+      "title": "List workflow runs",
+      "cmd": "rig workflow list --rig {{rig}} --json",
+      "desc": "Find workflow instance IDs for this team.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "workflow"
+    },
+    {
+      "cat": "advanced",
+      "title": "Inspect a workflow run",
+      "cmd": "rig workflow show \"$WORKFLOW_ID\" --json",
+      "desc": "Read current work and outstanding exceptions for a workflow instance.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "workflow"
+    },
+    {
+      "cat": "advanced",
+      "title": "Trace workflow steps",
+      "cmd": "rig workflow trace \"$WORKFLOW_ID\" --full --json",
+      "desc": "Read the complete step history instead of the latest 50 closures.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "workflow"
+    },
+    {
+      "cat": "advanced",
+      "title": "Find active reminders",
+      "cmd": "rig watchdog list --json",
+      "desc": "List active watchdog jobs before editing their interval.",
+      "note": "Use --all to include stopped jobs.",
+      "type": "read",
+      "scope": "operator",
+      "src": "watchdog"
+    },
+    {
+      "cat": "advanced",
+      "title": "Inspect a watchdog",
+      "cmd": "rig watchdog show \"$JOB_ID\" --json",
+      "desc": "Review the selected job before making changes.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "watchdog"
+    },
+    {
+      "cat": "advanced",
+      "title": "Find the default person",
+      "cmd": "rig gateway default",
+      "desc": "Check where unaddressed escalations go before updating routing.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "gateway"
+    },
+    {
+      "cat": "advanced",
+      "title": "End a focus mode early",
+      "cmd": "rig gateway human mode end \"$HUMAN_ID\" --actor project-owner --json",
+      "desc": "End the selected person’s active mode.",
+      "note": "Check mode current before and after the change.",
+      "type": "change",
+      "scope": "operator",
+      "src": "gateway"
+    },
+    {
+      "cat": "advanced",
+      "title": "Review MCP grants",
+      "cmd": "rig mcp token list --json",
+      "desc": "List the configured grants without exposing tokens or hashes.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "mcp"
+    },
+    {
+      "cat": "advanced",
+      "title": "Inspect stream subscriptions",
+      "cmd": "rig stream subscriptions --json",
+      "desc": "Check unread counts and subscription size for each reader.",
+      "note": "",
+      "type": "read",
+      "scope": "operator",
+      "src": "stream"
+    },
+    {
+      "cat": "advanced",
+      "title": "Inspect network sharing",
+      "cmd": "rig network sharing \"$NETWORK_ID\" --json",
+      "desc": "Read the inventory-sharing choice for one network without changing it.",
+      "note": "Use a handle or enrollment ID from rig network status.",
+      "type": "read",
+      "scope": "operator",
+      "src": "network"
+    },
+    {
+      "cat": "advanced",
+      "title": "Disconnect a network seat",
+      "cmd": "rig network disconnect \"${BINDING_ID:?Set BINDING_ID first}\" --reason \"End this seat connection\" --json",
+      "desc": "End the chosen binding without removing the whole machine’s enrollment.",
+      "note": "Verify the binding and finish outstanding requests first.",
+      "type": "stop",
+      "scope": "operator",
+      "src": "network"
+    },
+    {
+      "cat": "models",
+      "title": "Set Claude auto-mode instructions",
+      "cmd": "rig seat set-permissions {{seat}} --auto-mode \"$AUTO_MODE_FILE\" --reason \"Review Claude tool use\" --json",
+      "desc": "Record a reviewed JSON file for Claude auto mode.",
+      "note": "Check environment, allow, soft_deny and hard_deny. Omitting $defaults can replace built-in entries. Inspect the result with claude auto-mode config.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Clear Claude auto-mode instructions",
+      "cmd": "rig seat set-permissions {{seat}} --clear-auto-mode --reason \"Remove seat instructions\" --json",
+      "desc": "Stop adding this seat’s auto-mode block on future launches.",
+      "note": "User and managed settings remain in effect.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
+    },
+    {
+      "cat": "models",
+      "title": "Select a Codex permission profile",
+      "cmd": "rig seat set-permissions {{codexSeat}} --codex-profile \"$PROFILE_NAME\" --reason \"Select reviewed profile\" --json",
+      "desc": "Choose a native permissions profile for a Codex seat.",
+      "note": "For the starter team select dev-review. Check the profile file and any warnings before relaunching.",
+      "type": "change",
+      "scope": "operator",
+      "src": "seat"
     }
   ]
 }
@@ -2870,18 +3494,18 @@ themeToggle.addEventListener("click",()=>{
 const {categories,entries}=JSON.parse(document.getElementById("command-data").textContent);
 const state={category:"all",filter:"all",query:"",workflow:0};
 const fields={rig:document.getElementById("rig-name"),seat:document.getElementById("seat-name"),spec:document.getElementById("spec-path"),model:document.getElementById("model-name")};
-let values={rig:"starter",seat:"dev-build",spec:"./openrig/rig.yaml",model:"gpt-6.1-sol"};
+let values={rig:"starter",seat:"dev-build",spec:"./openrig/rig.yaml",model:"claude-fable-5"};
 const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const quote=s=>/^[a-zA-Z0-9_./:@-]+$/.test(s)?s:"'"+s.replace(/'/g,"'\\''")+"'";
-function command(t){const map={rig:values.rig,seat:values.seat+"@"+values.rig,owner:values.seat+"@"+values.rig,backend:"dev-backend@"+values.rig,frontend:"dev-frontend@"+values.rig,checker:"dev-check@"+values.rig,spec:quote(values.spec),model:values.model};return t.replace(/\{\{(\w+)\}\}/g,(_,k)=>map[k]??_);}
+function command(t){const map={rig:values.rig,seat:values.seat+"@"+values.rig,owner:values.seat+"@"+values.rig,codexSeat:values.rig==="starter"&&values.seat==="dev-build"?"dev-review@starter":values.seat+"@"+values.rig,spec:quote(values.spec),model:values.model};return t.replace(/\{\{(\w+)\}\}/g,(_,k)=>map[k]??_);}
 const names={read:"Read / plan",change:"Change",stop:"Stop",delete:"Delete"};
 function copyButton(id){return '<button class="copy" data-copy="'+id+'" aria-label="Copy '+(String(id).startsWith("step-")?escapeHTML(workflows[state.workflow].blocks[Number(id.slice(5))].label):"command")+'">Copy</button>';}
 function source(e){if(e.sourceURL)return e.sourceURL;if(e.src==="release")return "https://github.com/mvschwarz/openrig/releases/tag/v0.8.5";return e.src==="external"?"https://learn.chatgpt.com/docs/auth":"https://github.com/mvschwarz/openrig/blob/v0.8.5/packages/cli/src/commands/"+e.src+".ts";}
 function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function renderCategories(){let html='<button class="category '+(state.category==="all"?"active":"")+'" data-cat="all" aria-pressed="'+(state.category==="all")+'">All commands<span class="count">'+entries.length+'</span></button>';for(const cat of categories){html+='<button class="category '+(state.category===cat.id?"active":"")+'" data-cat="'+cat.id+'" aria-pressed="'+(state.category===cat.id)+'">'+escapeHTML(cat.name)+'<span class="count">'+entries.filter(e=>e.cat===cat.id).length+'</span></button>';}$("#categories").innerHTML=html;}
-function visible(e){if(state.category!=="all"&&e.cat!==state.category)return false;if(state.filter==="seat"){if(e.scope!=="seat")return false;}else if(state.filter!=="all"&&e.type!==state.filter)return false;const text=normalize([e.title,e.desc,e.note,command(e.cmd),categories.find(c=>c.id===e.cat).name].join(" "));return normalize(state.query).trim().split(/\s+/).every(word=>text.includes(word));}
-function render(){let count=0,html="";for(const cat of categories){const items=entries.map((e,i)=>({e,i})).filter(x=>x.e.cat===cat.id&&visible(x.e));if(!items.length)continue;count+=items.length;html+='<section class="group" aria-labelledby="cat-'+cat.id+'"><div class="group-head"><h2 id="cat-'+cat.id+'">'+escapeHTML(cat.name)+'</h2><span class="total">'+items.length+'</span></div><p class="group-hint">'+escapeHTML(cat.hint)+'</p>';for(const {e,i} of items){html+='<article class="entry"><div class="entry-head"><h3>'+escapeHTML(e.title)+'</h3><span class="kind '+e.type+'">'+names[e.type]+'</span>'+(e.scope==="seat"?'<span class="kind agent">Agent terminal</span>':'')+'</div><div class="command"><pre>'+shellText(command(e.cmd))+'</pre>'+copyButton(i)+'</div><p class="entry-description">'+escapeHTML(e.desc)+'</p><details class="entry-note"><summary>'+(e.note?"Notes & source":"Source")+'</summary>'+(e.note?'<p>'+escapeHTML(e.note)+'</p>':'')+'<a href="'+source(e)+'" target="_blank" rel="noopener">Command source</a></details></article>';}html+='</section>';}if(!count)html='<div class="empty"><strong>No matching commands.</strong>Try a different query, category or filter.<br><button class="button" id="reset">Show all commands</button></div>';$("#command-list").innerHTML=html;$("#command-list").scrollTop=0;$("#results").textContent=count+" / "+entries.length;$("#clear").hidden=!state.query;document.querySelectorAll(".filter").forEach(b=>{const active=b.dataset.filter===state.filter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);});}
+function visible(e){if(state.category!=="all"&&e.cat!==state.category)return false;if(state.filter==="seat"){if(e.scope!=="seat")return false;}else if(state.filter!=="all"&&e.type!==state.filter)return false;const text=normalize([e.title,e.desc,e.note,e.companion?"shell tool":"",command(e.cmd),categories.find(c=>c.id===e.cat).name].join(" "));return normalize(state.query).trim().split(/\s+/).every(word=>text.includes(word));}
+function render(){let count=0,html="";for(const cat of categories){const items=entries.map((e,i)=>({e,i})).filter(x=>x.e.cat===cat.id&&visible(x.e));if(!items.length)continue;count+=items.length;html+='<section class="group" aria-labelledby="cat-'+cat.id+'"><div class="group-head"><h2 id="cat-'+cat.id+'">'+escapeHTML(cat.name)+'</h2><span class="total">'+items.length+'</span></div><p class="group-hint">'+escapeHTML(cat.hint)+'</p>';for(const {e,i} of items){html+='<article class="entry"><div class="entry-head"><h3>'+escapeHTML(e.title)+'</h3><span class="kind '+e.type+'">'+names[e.type]+'</span>'+(e.companion?'<span class="kind">Shell tool</span>':'')+(e.scope==="seat"?'<span class="kind agent">Agent terminal</span>':'')+'</div><div class="command"><pre>'+shellText(command(e.cmd))+'</pre>'+copyButton(i)+'</div><p class="entry-description">'+escapeHTML(e.desc)+'</p><details class="entry-note"><summary>'+(e.note?"Notes & source":"Source")+'</summary>'+(e.note?'<p>'+escapeHTML(e.note)+'</p>':'')+'<a href="'+source(e)+'" target="_blank" rel="noopener">Command source</a></details></article>';}html+='</section>';}if(!count)html='<div class="empty"><strong>No matching commands.</strong>Try a different query, category or filter.<br><button class="button" id="reset">Show all commands</button></div>';$("#command-list").innerHTML=html;$("#command-list").scrollTop=0;$("#results").textContent=count+" / "+entries.length;$("#clear").hidden=!state.query;document.querySelectorAll(".filter").forEach(b=>{const active=b.dataset.filter===state.filter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);});}
 const workflows=[
   {
     "label": "Guided setup",
@@ -2918,7 +3542,7 @@ const workflows=[
     "blocks": [
       {
         "label": "Check for an existing team",
-        "code": "rig status\nrig ps -A"
+        "code": "rig status\nrig ps"
       },
       {
         "label": "Preview from the project directory",
@@ -3119,7 +3743,7 @@ const workflows=[
     "note": "unknown / usage_limit can persist during redraws or from an old banner. Optional live quota check: enable provider.usage_windows, then run rig provider status --refresh. seat continue only delivers pending startup context.",
     "blocks": [
       {
-        "label": "Diagnose a Codex limit",
+        "label": "Diagnose a Codex limit · select dev-review for starter",
         "code": "rig ps --nodes --rig {{rig}} --full\nrig capture {{seat}} --lines 100\nrig provider signals --provider codex --json\nrig queue list -A --destination {{seat}}"
       },
       {
@@ -3236,7 +3860,7 @@ const workflows=[
     "title": "Restart one Codex seat in place",
     "desc": "Keep its conversation and running settings after an account update.",
     "steps": [
-      "Inspect the restart plan, current activity and other users of the Codex home.",
+      "Select a Codex seat in Customize examples (dev-review for starter). Inspect the restart plan, activity and other users of its home.",
       "Restart only after work is saved and the intended login is already in that home.",
       "After a completed tool turn, set ACCOUNT_LABEL to the Account line from Codex /status and verify."
     ],
@@ -3480,9 +4104,9 @@ const workflows=[
     "steps": [
       "Inspect the seat and choose the input level.",
       "Wait for pending=false before relying on it.",
-      "Inspect held messages; changing mode does not replay them."
+      "Check held messages and uncertain writes before resending."
     ],
-    "note": "off allows automatic input; draft-aware protects drafts; openrig-urgent allows OpenRig notices and urgent messages; urgent-only allows urgent messages; hold stops automatic input. sends-only allows deliberate sends but holds OpenRig notices. Terminal policy does not change native permissions or typing protection.",
+    "note": "off allows automatic input; draft-aware protects drafts; openrig-urgent allows OpenRig notices and urgent messages; urgent-only allows urgent messages; hold stops automatic input. sends-only allows deliberate sends even over drafts. queue-only protects drafts and keeps notices out of the composer. Terminal policy does not change native permissions or typing protection.",
     "blocks": [
       {
         "label": "Inspect the current guard",
@@ -3633,7 +4257,7 @@ const workflows=[
     "desc": "Keep the runtime and conversation; review platform and shared-home effects.",
     "steps": [
       "Save work. Check which seats share this home. A Codex switch changes the login for all of them on Linux or macOS.",
-      "Choose one provider. For Codex use a saved account name. For Claude use a private 0600 token file and a label.",
+      "Choose the matching seat in Customize examples (starter uses dev-review for Codex and dev-build for Claude). For Codex use a saved account name. For Claude use a private 0600 token file and a label.",
       "Run the selected precheck before switching. Follow any instructions for peer restarts and verify the resulting login."
     ],
     "note": "Codex backs up the current login as before-switch-<time>; shared-home peers need the printed restarts. Claude keeps the token path and label, snapshots and relaunches; in-flight work does not carry over. On unknown outcome inspect status/recovery instead of retrying. Token labels do not verify identity.",
@@ -3674,15 +4298,15 @@ const workflows=[
       "Start the target successor and wait for handover confirmation.",
       "Inspect status; recover an interrupted switch before resending retained input."
     ],
-    "note": "Use --runtime codex for the reverse direction. Keeps address, edges and work claims, but starts a new conversation, replaces pane/scrollback and clears source model, effort, Codex profile and permission choice. Two processes run until cutover. YAML is unchanged. Claude launch additions/startup slash commands are not applied; inspect the handover.",
+    "note": "Use --runtime claude-code to switch back. Keeps address, edges and work claims, but starts a new conversation, replaces pane/scrollback and clears source model, effort, Codex profile and permission choice. Two processes run until cutover. YAML is unchanged. Claude launch additions/startup slash commands are not applied; inspect the handover.",
     "blocks": [
       {
         "label": "Preview the handover",
-        "code": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --dry-run --json"
+        "code": "rig seat set-runtime {{seat}} --runtime codex --reason 'Continue on Codex' --dry-run --json"
       },
       {
         "label": "Start the reviewed switch",
-        "code": "rig seat set-runtime {{seat}} --runtime claude-code --reason 'Continue on Claude' --json"
+        "code": "rig seat set-runtime {{seat}} --runtime codex --reason 'Continue on Codex' --json"
       },
       {
         "label": "Check the successor",
